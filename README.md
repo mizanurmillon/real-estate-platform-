@@ -12,11 +12,11 @@
 To Install & Run This Project You Have To Follow the following Steps:
 
 ```sh
-git clone -b web-api https://github.com/rhishi-kesh/Laravel-Stater-Kit-Craft.git
+git clone git remote add origin https://github.com/Webgenius0/morerealty1_laravel.git
 ```
 
 ```sh
-cd Laravel-Stater-Kit-Craft
+cd morerealty1_laravel
 ```
 
 ```sh
