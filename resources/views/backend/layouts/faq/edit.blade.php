@@ -34,7 +34,7 @@
                 <div class="col-md-12">
                     <div class="card card-body">
                         <h1 class="mb-4">Edit Faq</h1>
-                        <form action="{{ route('admin.faqs.update', $data->id) }}" method="POST" enctype="multipart/form-data">
+                        <form action="{{ route('admin.faqs.edit', $data->id) }}" method="POST" enctype="multipart/form-data">
                             @csrf
                             <div class="mt-4">
                                 <label for="question" class="form-label">Question</label>
@@ -57,6 +57,7 @@
                                     </span>
                                 @enderror
                             </div>
+                            
 
                             <div class="mt-4">
                                 <input type="submit" class="btn btn-primary btn-lg" value="Submit">
