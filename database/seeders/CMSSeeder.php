@@ -97,7 +97,8 @@ class CMSSeeder extends Seeder
                 "title" => "Our Offices — Local Presence, Regional Strength",
                 "description"=>"From Oregon to New Mexico, our offices reflect our deep roots in every community we serve — bringing personalized guidance and local expertise to clients across the region.",
                 "background_image"=>"uploads/our_office/banner/38d9378abde70f4e0da3e87eb53285a4e866d9f0.jpg"
-            ]
+            ],
+           
          ]);
         
     }

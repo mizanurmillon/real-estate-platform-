@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Web\Backend\CMS\Home\HomeChooseController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Web\Backend\FaqController;
 use App\Http\Controllers\Web\Backend\DashboardController;
@@ -13,6 +14,7 @@ use App\Http\Controllers\Web\Backend\CMS\Contact\ContactBannerController;
 use App\Http\Controllers\Web\Backend\CMS\Selling\SellingBannerController;
 use App\Http\Controllers\Web\Backend\CMS\Commercial\CommercialBannerController;
 use App\Http\Controllers\Web\Backend\CMS\MoreGives\MoreGivesBannerController;
+use App\Http\Controllers\Web\Backend\CMS\MoreGives\MoreGivesPurposeController;
 use App\Http\Controllers\Web\Backend\CMS\OurOffice\OurOfficeBannerController;
 use App\Http\Controllers\Web\Backend\CMS\UnitedRealState\UnitedRealStateBannerController;
 
@@ -31,6 +33,12 @@ Route::controller(FaqController::class)->group(function () {
 
 Route::prefix('cms')->name('admin.cms.')->group(function () {
     Route::controller(HomeBannerController::class)->prefix('home/banner')->name('home.banner.')->group(function(){
+        Route::get('/', 'index')->name('index');
+        Route::get('/edit/{id}','edit')->name('edit');
+        Route::post('/update/{id}','update')->name('update');
+    });
+
+    Route::controller(HomeChooseController::class)->prefix('home/choose')->name('home.choose.')->group(function(){
         Route::get('/', 'index')->name('index');
         Route::get('/edit/{id}','edit')->name('edit');
         Route::post('/update/{id}','update')->name('update');
@@ -89,6 +97,13 @@ Route::prefix('cms')->name('admin.cms.')->group(function () {
         Route::get('/edit/{id}','edit')->name('edit');
         Route::post('/update/{id}','update')->name('update');
     });
+
+    Route::controller(MoreGivesPurposeController::class)->prefix('more_gives/purpose')->name('more_gives.purpose.')->group(function(){
+        Route::get('/', 'index')->name('index');
+        Route::get('/edit/{id}','edit')->name('edit');
+        Route::post('/update/{id}','update')->name('update');
+    });
+
     Route::controller(UnitedRealStateBannerController::class)->prefix('united_real_state/banner')->name('united_real_state.banner.')->group(function(){
         Route::get('/', 'index')->name('index');
         Route::get('/edit/{id}','edit')->name('edit');
@@ -100,5 +115,9 @@ Route::prefix('cms')->name('admin.cms.')->group(function () {
         Route::get('/edit/{id}','edit')->name('edit');
         Route::post('/update/{id}','update')->name('update');
     });
+
+    
+
+    
 
 });

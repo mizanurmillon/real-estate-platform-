@@ -93,6 +93,7 @@ Route::controller(FaqController::class)->group(function () {
 
 Route::controller(HomeController::class)->group(function () {
     Route::get('/home_banner','home_banner');
+    Route::get("/home_choose","home_choose");
 });
 
 //Buying page
@@ -147,6 +148,7 @@ Route::controller(BlogController::class)->group(function () {
 
 Route::controller(MoreGivesController::class)->group(function () {
     Route::get('/more_gives_banner','more_gives_banner');
+    Route::get("/more_gives_purpose","more_gives_purpose");
 });
 
 
