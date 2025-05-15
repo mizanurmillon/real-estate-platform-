@@ -24,5 +24,6 @@ class DatabaseSeeder extends Seeder
         $this->call(CountriesSeeder::class);
         $this->call(CitiesSeeder::class);
         $this->call(OurOfficesSeeder::class);
+        $this->call(CMSSeeder::class);
     }
 }

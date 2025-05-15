@@ -2,9 +2,12 @@
 
 use App\Http\Controllers\Api\Auth\LoginController;
 use App\Http\Controllers\Api\CategoryController;
+use App\Http\Controllers\Api\CMS\Selling\SellingController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\SocialAuthController;
 use App\Http\Controllers\Api\Auth\RegisterController;
+use App\Http\Controllers\Api\CMS\Buying\BuyingController;
+use App\Http\Controllers\Api\CMS\Home\HomeController;
 use App\Http\Controllers\Api\DynamicPageController;
 use App\Http\Controllers\Api\FaqController;
 use App\Http\Controllers\Api\SitesettingController;
@@ -77,6 +80,23 @@ Route::controller(FaqController::class)->group(function () {
     Route::get('/faq/all', 'FaqAll');
 });
 
+//Home Page
+
+Route::controller(HomeController::class)->group(function () {
+    Route::get('/home_banner','home_banner');
+});
+
+//Buying page
+
+Route::controller(BuyingController::class)->group(function () {
+    Route::get('/buying_banner','buying_banner');
+});
+
+//Selling page
+
+Route::controller(SellingController::class)->group(function () {
+    Route::get('/selling_banner','selling_banner');
+});
 Route::group(['middleware' => ['jwt.verify']], function () {
 
     Route::controller(UserController::class)->prefix('users')->group(function () {
