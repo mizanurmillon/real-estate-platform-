@@ -1,0 +1,26 @@
+<?php
+
+namespace App\Http\Controllers\Api\CMS\About;
+
+use App\Models\CMS;
+use App\Enums\PageEnum;
+use App\Enums\SectionEnum;
+use App\Traits\ApiResponse;
+use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
+
+class AboutController extends Controller
+{
+    use ApiResponse;
+    
+    public function about_banner(){
+        $data=CMS::where("page_name",PageEnum::ABOUT)->where("section_name",SectionEnum::ABOUT_BANNER)->first();
+        
+        if(!$data){
+            return $this->error([],"Data Not Found",404);
+        }
+
+        return $this->success($data,"About Banner",200);
+
+    }
+}

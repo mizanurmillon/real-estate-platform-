@@ -6,8 +6,17 @@ use App\Http\Controllers\Api\CMS\Selling\SellingController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\SocialAuthController;
 use App\Http\Controllers\Api\Auth\RegisterController;
+use App\Http\Controllers\Api\CMS\About\AboutController;
+use App\Http\Controllers\Api\CMS\Blog\BlogController;
 use App\Http\Controllers\Api\CMS\Buying\BuyingController;
+use App\Http\Controllers\Api\CMS\Commercial\CommercialController;
+use App\Http\Controllers\Api\CMS\Contact\ContactController;
 use App\Http\Controllers\Api\CMS\Home\HomeController;
+use App\Http\Controllers\Api\CMS\Join\JoinController;
+use App\Http\Controllers\Api\CMS\MoreGives\MoreGivesController;
+use App\Http\Controllers\Api\CMS\OurOffice\OurOfficeController;
+use App\Http\Controllers\Api\CMS\Team\TeamController;
+use App\Http\Controllers\Api\CMS\UnitedRealState\UnitedRealStateController;
 use App\Http\Controllers\Api\DynamicPageController;
 use App\Http\Controllers\Api\FaqController;
 use App\Http\Controllers\Api\SitesettingController;
@@ -97,6 +106,62 @@ Route::controller(BuyingController::class)->group(function () {
 Route::controller(SellingController::class)->group(function () {
     Route::get('/selling_banner','selling_banner');
 });
+
+//Commercial page
+
+Route::controller(CommercialController::class)->group(function () {
+    Route::get('/commercial_banner','commercial_banner');
+});
+
+//Contact page
+
+Route::controller(ContactController::class)->group(function () {
+    Route::get('/contact_banner','contact_banner');
+});
+
+//Join page
+
+Route::controller(JoinController::class)->group(function () {
+    Route::get('/join_banner','join_banner');
+});
+
+//About page
+
+Route::controller(AboutController::class)->group(function () {
+    Route::get('/about_banner','about_banner');
+});
+
+//Team page
+
+Route::controller(TeamController::class)->group(function () {
+    Route::get('/team_banner','team_banner');
+});
+
+//BLog page
+
+Route::controller(BlogController::class)->group(function () {
+    Route::get('/blog_banner','blog_banner');
+});
+
+//More Gives page
+
+Route::controller(MoreGivesController::class)->group(function () {
+    Route::get('/more_gives_banner','more_gives_banner');
+});
+
+
+//More Gives page
+
+Route::controller(UnitedRealStateController::class)->group(function () {
+    Route::get('/united_real_state_banner','united_real_state_banner');
+});
+
+//Our Office page
+
+Route::controller(OurOfficeController::class)->group(function () {
+    Route::get('/our_office_banner','our_office_banner');
+});
+
 Route::group(['middleware' => ['jwt.verify']], function () {
 
     Route::controller(UserController::class)->prefix('users')->group(function () {
