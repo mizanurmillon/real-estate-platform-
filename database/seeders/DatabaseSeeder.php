@@ -26,5 +26,6 @@ class DatabaseSeeder extends Seeder
         $this->call(OurOfficesSeeder::class);
         $this->call(CMSSeeder::class);
         $this->call(HomeChooseSeeder::class);
+        $this->call(PageOverviewSeeder::class);
     }
 }
