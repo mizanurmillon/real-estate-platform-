@@ -6,11 +6,11 @@
     <!--begin::Brand-->
     <div class="px-10 pb-5 aside-logo flex-column-auto pt-9" id="kt_aside_logo">
         <!--begin::Logo-->
-         <a href="{{ route('admin.dashboard') }}" style="display: block; width: 160px; height: auto;">
+        <a href="{{ route('admin.dashboard') }}" style="display: block; width: 160px; height: auto;">
             <img alt="Logo" src="{{ asset($systemSetting->logo ?? 'backend/media/logos/logo-default.svg') }}"
-                class="max-h-50px logo-default theme-light-show" style="width: 100%; height: auto;"  />
+                class="max-h-50px logo-default theme-light-show" style="width: 100%; height: auto;" />
             <img alt="Logo" src="{{ asset($systemSetting->logo ?? 'backend/media/logos/logo-default.svg') }}"
-                class="max-h-50px logo-minimize" style="width: 100%; height: auto;"  />
+                class="max-h-50px logo-minimize" style="width: 100%; height: auto;" />
         </a>
         <!--end::Logo-->
     </div>
@@ -48,6 +48,84 @@
                     <div class="menu-content">
                         <div class="mx-1 my-2 separator"></div>
                     </div>
+                </div>
+
+                <div class="menu-item">
+                    <a class="menu-link {{ request()->routeIs('admin.our_teams.*') ? 'active' : '' }}"
+                        href="{{ route('admin.our_teams.index') }}">
+                        <span class="menu-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" width="24"
+                                height="24" stroke-width="2">
+                                <path d="M10 13a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"></path>
+                                <path d="M8 21v-1a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v1"></path>
+                                <path d="M15 5a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"></path>
+                                <path d="M17 10h2a2 2 0 0 1 2 2v1"></path>
+                                <path d="M5 5a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"></path>
+                                <path d="M3 13v-1a2 2 0 0 1 2 -2h2"></path>
+                            </svg>
+                        </span>
+                        <span class="menu-title">Our Teams</span>
+                    </a>
+                </div>
+
+                <div class="menu-item">
+                    <a class="menu-link {{ request()->routeIs('admin.our_offices.*') ? 'active' : '' }}"
+                        href="{{ route('admin.our_offices.index') }}">
+                        <span class="menu-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" width="24"
+                                height="24" stroke-width="2">
+                                <path d="M3 21l18 0"></path>
+                                <path d="M5 21v-14l8 -4v18"></path>
+                                <path d="M19 21v-10l-6 -4"></path>
+                                <path d="M9 9l0 .01"></path>
+                                <path d="M9 12l0 .01"></path>
+                                <path d="M9 15l0 .01"></path>
+                                <path d="M9 18l0 .01"></path>
+                            </svg>
+                        </span>
+                        <span class="menu-title">Our Offices</span>
+                    </a>
+                </div>
+
+                <div class="menu-item">
+                    <a class="menu-link {{ request()->routeIs('admin.our_services.*') ? 'active' : '' }}"
+                        href="{{ route('admin.our_services.index') }}">
+                        <span class="menu-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" width="24"
+                                height="24" stroke-width="2">
+                                <path d="M4 13c.325 2.532 1.881 4.781 4 6"></path>
+                                <path d="M20 11a8.1 8.1 0 0 0 -15.5 -2"></path>
+                                <path d="M4 5v4h4"></path>
+                                <path d="M12 15h2a1 1 0 0 1 1 1v1a1 1 0 0 1 -1 1h-1a1 1 0 0 0 -1 1v1a1 1 0 0 0 1 1h2">
+                                </path>
+                                <path d="M18 15v2a1 1 0 0 0 1 1h1"></path>
+                                <path d="M21 15v6"></path>
+                            </svg>
+                        </span>
+                        <span class="menu-title">Our Services</span>
+                    </a>
+                </div>
+
+                <div class="menu-item">
+                    <a class="menu-link {{ request()->routeIs('admin.blogs.*') ? 'active' : '' }}"
+                        href="{{ route('admin.blogs.index') }}">
+                        <span class="menu-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" width="24"
+                                height="24" stroke-width="2">
+                                <path
+                                    d="M3 4m0 2a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z">
+                                </path>
+                                <path d="M7 8h10"></path>
+                                <path d="M7 12h10"></path>
+                                <path d="M7 16h10"></path>
+                            </svg>
+                        </span>
+                        <span class="menu-title">Blogs</span>
+                    </a>
                 </div>
 
                 <div class="menu-item">
