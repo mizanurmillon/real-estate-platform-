@@ -15,54 +15,17 @@ class HomeChooseController extends Controller
 {
     public function index(Request $request){
 
-        if($request->ajax()){
-            $data=CMS::where("page_name",PageEnum::HOME)->where("section_name",SectionEnum::HOME_CHOOSE)->latest()->get();
-            // dd($data);
-            return DataTables::of($data)
-                   ->addIndexColumn()
-                   ->addColumn('title', function ($data) {
-                    $page_content       = $data->title;
-                    $short_page_content = strlen($page_content) > 60 ? substr($page_content, 0, 60) . '...' : $page_content;
-                    return '<p>' . $short_page_content . '</p>';
-                })
-                ->addColumn('description', function ($data) {
-                    $page_content       = $data->description;
-                    $short_page_content = strlen($page_content) > 60 ? substr($page_content, 0, 60) . '...' : $page_content;
-                    return '<p>' . $short_page_content . '</p>';
-                })
-                   ->addColumn('section_image1', function ($data) {
-                    if ($data->section_image1) {
-                        $url = asset($data->section_image1);
-                        return '<img src="' . $url . '" alt="image" width="50px" height="50px" style="margin-left:20px;">';
-                    } else {
-                        return '<span>No Image Available</span>';
-                    }
-                })
-                ->addColumn('action', function ($data) {
-                    return '<div class="text-center"><div class="btn-group btn-group-sm" role="group" aria-label="Basic example">
-                              <a href="' . route('admin.cms.home.choose.edit', ['id' => $data->id]) . '" class="text-white btn btn-primary" title="Edit">
-                              <i class="bi bi-pencil"></i>
-                              </a>
-                            </div></div>';
-                })
-                ->rawColumns(['section_image1','action','title','description'])
-                ->make();
-        
-        }
-
-        $data=CMS::where("page_name",PageEnum::HOME)->where("section_name",SectionEnum::HOME_CHOOSE)->latest()->get();
+            $data=CMS::where("page_name",PageEnum::HOME)->where("section_name",SectionEnum::HOME_CHOOSE)->latest()->first();
+            
         // dd($data);
 
         return view("backend.layouts.cms.home.choose.index",compact("data"));
     }
 
 
-    public function edit($id){
-        $data=CMS::findOrFail($id);
-        return view("backend.layouts.cms.home.choose.edit",compact("data"));
-    }
+   
 
-    public function update(Request $request,$id){
+    public function update(Request $request){
 
         try{
             $validator=Validator::make($request->all(),[
@@ -72,6 +35,8 @@ class HomeChooseController extends Controller
                 'section_image2'    => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:3000',
                 'section_image3'    => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:3000',
                 'section_image4'    => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:3000',
+                "button_text"       => 'nullable|string',
+                "button_link"       => 'nullable|string'
             ]);
 
             if ($validator->fails()){
@@ -81,7 +46,7 @@ class HomeChooseController extends Controller
             }
 
 
-            $data=CMS::findOrFail($id);
+            $data=CMS::where("page_name",PageEnum::HOME)->where("section_name",SectionEnum::HOME_CHOOSE)->latest()->first();
             $section_image1_name=$data->section_image1?? null;
             if ($request->hasFile('section_image1')) {
                     $section_image1_name = uploadImage($request->file('section_image1'), 'home/choose');
@@ -138,6 +103,8 @@ class HomeChooseController extends Controller
                 "section_image2"=>$section_image2_name,
                 "section_image3"=>$section_image3_name,
                 "section_image4"=>$section_image4_name,
+                "button_text"=>$request->button_text,
+                "button_link"=>$request->button_link,
             ]);
 
             return to_route('admin.cms.home.choose.index')->with('t-success', 'Updated successfully');
