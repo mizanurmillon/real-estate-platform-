@@ -2,7 +2,10 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Web\Backend\BlogController;
+use App\Http\Controllers\Web\Backend\CityController;
+use App\Http\Controllers\Web\Backend\CountryController;
 use App\Http\Controllers\Web\Backend\OurTeamController;
+use App\Http\Controllers\Web\Backend\NewsletterController;
 use App\Http\Controllers\Web\Backend\OurOfficesController;
 use App\Http\Controllers\Web\Backend\OurServicesController;
 
@@ -48,3 +51,28 @@ Route::controller(OurOfficesController::class)->group(function () {
 });
 
 Route::get('/get-cities/{id}', [OurOfficesController::class, 'get_cities']);
+
+Route::controller(CountryController::class)->group(function () {
+    Route::get('/countries', 'index')->name('admin.countries.index');
+    Route::get('/countries/create', 'create')->name('admin.countries.create');
+    Route::post('/countries/store', 'store')->name('admin.countries.store');
+    Route::get('/countries/{id}/edit', 'edit')->name('admin.countries.edit');
+    Route::post('/countries/{id}/update', 'update')->name('admin.countries.update');
+    Route::delete('/countries/{id}/destroy', 'destroy')->name('admin.countries.destroy');
+    Route::post('/countries/{id}/status', 'status')->name('admin.countries.status');
+});
+
+Route::controller(CityController::class)->group(function () {
+    Route::get('/cities', 'index')->name('admin.cities.index');
+    Route::get('/cities/create', 'create')->name('admin.cities.create');
+    Route::post('/cities/store', 'store')->name('admin.cities.store');
+    Route::get('/cities/{id}/edit', 'edit')->name('admin.cities.edit');
+    Route::post('/cities/{id}/update', 'update')->name('admin.cities.update');
+    Route::delete('/cities/{id}/destroy', 'destroy')->name('admin.cities.destroy');
+    Route::post('/cities/{id}/status', 'status')->name('admin.cities.status');
+});
+
+Route::controller(NewsletterController::class)->group(function () {
+    Route::get('/newsletters', 'index')->name('admin.newsletters.index');
+    Route::delete('/newsletters/{id}/destroy', 'destroy')->name('admin.newsletters.destroy');
+});
