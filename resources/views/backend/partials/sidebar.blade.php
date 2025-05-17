@@ -89,6 +89,61 @@
                     </a>
                 </div>
 
+                <div data-kt-menu-trigger="click"
+                    class="menu-item {{ request()->routeIs(['admin.countries.*', 'admin.cities.*']) ? 'active show' : '' }} menu-accordion">
+                    <span class="menu-link">
+                        <span class="menu-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" width="24"
+                                height="24" stroke-width="2">
+                                <path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"></path>
+                                <path
+                                    d="M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0z">
+                                </path>
+                            </svg>
+                        </span>
+                        <span class="menu-title">Region</span>
+                        <span class="menu-arrow"></span>
+                    </span>
+                    <div class="menu-sub menu-sub-accordion">
+                        <div class="menu-item">
+                            <a href="{{ route('admin.countries.index') }}"
+                                class="menu-link {{ request()->routeIs('admin.countries.*') ? 'active' : '' }}">
+                                <span class="menu-bullet">
+                                    <span class="bullet bullet-dot"></span>
+                                </span>
+                                <span class="menu-title">Country</span>
+                            </a>
+                        </div>
+                        <div class="menu-item">
+                            <a href="{{ route('admin.cities.index') }}"
+                                class="menu-link {{ request()->routeIs('admin.cities.*') ? 'active' : '' }}">
+                                <span class="menu-bullet">
+                                    <span class="bullet bullet-dot"></span>
+                                </span>
+                                <span class="menu-title">City</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <a class="menu-link {{ request()->routeIs('admin.newsletters.*') ? 'active' : '' }}"
+                        href="{{ route('admin.newsletters.index') }}">
+                        <span class="menu-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10z" />
+                                <path d="M3 7l9 6l9 -6" />
+                            </svg>
+
+                        </span>
+                        <span class="menu-title">Newsletter</span>
+                    </a>
+                </div>
+
                 <div class="menu-item">
                     <a class="menu-link {{ request()->routeIs('admin.our_services.*') ? 'active' : '' }}"
                         href="{{ route('admin.our_services.index') }}">
@@ -127,7 +182,6 @@
                         <span class="menu-title">Blogs</span>
                     </a>
                 </div>
-
                 <div class="menu-item">
                     <a class="menu-link {{ request()->routeIs('admin.faqs.*') ? 'active' : '' }}"
                         href="{{ route('admin.faqs.index') }}">
@@ -142,7 +196,7 @@
                                 <path d="M12 13a2 2 0 0 0 .914 -3.782a1.98 1.98 0 0 0 -2.414 .483"></path>
                             </svg>
                         </span>
-                        <span class="menu-title">FAQ</span>
+                        <span class="menu-title">FAQs</span>
                     </a>
                 </div>
 
@@ -203,8 +257,8 @@
                         </div>
                     </div>
                 </div>
-                 <div data-kt-menu-trigger="click"
-                    class="menu-item {{ request()->routeIs(['admin.cms.home.banner.index','admin.cms.buying.banner.index','admin.cms.selling.banner.index','admin.cms.commercial.banner.index','admin.cms.contact.banner.index','admin.cms.join.banner.index','admin.cms.about.banner.index','admin.cms.team.banner.index','admin.cms.blog.banner.index','admin.cms.more_gives.banner.index','admin.cms.united_real_state.banner.index','admin.cms.our_office.banner.index','admin.cms.home.choose.index','admin.cms.more_gives.purpose.index']) ? 'active show' : '' }} menu-accordion">
+                <div data-kt-menu-trigger="click"
+                    class="menu-item {{ request()->routeIs(['admin.cms.home.banner.index', 'admin.cms.buying.banner.index', 'admin.cms.selling.banner.index', 'admin.cms.commercial.banner.index', 'admin.cms.contact.banner.index', 'admin.cms.join.banner.index', 'admin.cms.about.banner.index', 'admin.cms.team.banner.index', 'admin.cms.blog.banner.index', 'admin.cms.more_gives.banner.index', 'admin.cms.united_real_state.banner.index', 'admin.cms.our_office.banner.index', 'admin.cms.home.choose.index', 'admin.cms.more_gives.purpose.index']) ? 'active show' : '' }} menu-accordion">
                     <span class="menu-link">
                         <span class="menu-icon">
                             <i class="fa-solid fa-list-check" style="font-size:20px;"></i>
@@ -214,7 +268,7 @@
                     </span>
                     <div class="menu-sub menu-sub-accordion">
                         <div data-kt-menu-trigger="click"
-                            class="menu-item {{ request()->routeIs(['admin.cms.home.banner.index','admin.cms.home.choose.index']) ? 'active show' : '' }} menu-accordion">
+                            class="menu-item {{ request()->routeIs(['admin.cms.home.banner.index', 'admin.cms.home.choose.index']) ? 'active show' : '' }} menu-accordion">
                             <span class="menu-link">
                                 <span class="menu-title">Home</span>
                                 <span class="menu-arrow"></span>
@@ -351,7 +405,7 @@
                                 </div>
                             </div>
                         </div>
-                    </div> 
+                    </div>
 
                     <div class="menu-sub menu-sub-accordion">
                         <div data-kt-menu-trigger="click"
@@ -372,7 +426,7 @@
                                 </div>
                             </div>
                         </div>
-                    </div> 
+                    </div>
 
                     <div class="menu-sub menu-sub-accordion">
                         <div data-kt-menu-trigger="click"
@@ -393,7 +447,7 @@
                                 </div>
                             </div>
                         </div>
-                    </div> 
+                    </div>
 
                     <div class="menu-sub menu-sub-accordion">
                         <div data-kt-menu-trigger="click"
@@ -416,12 +470,12 @@
                                 </div>
                             </div>
                         </div>
-                    </div> 
+                    </div>
 
 
                     <div class="menu-sub menu-sub-accordion">
                         <div data-kt-menu-trigger="click"
-                            class="menu-item {{ request()->routeIs(['admin.cms.more_gives.banner.index','admin.cms.more_gives.purpose.index']) ? 'active show' : '' }} menu-accordion">
+                            class="menu-item {{ request()->routeIs(['admin.cms.more_gives.banner.index', 'admin.cms.more_gives.purpose.index']) ? 'active show' : '' }} menu-accordion">
                             <span class="menu-link">
                                 <span class="menu-title">
                                     More Gives
@@ -451,7 +505,7 @@
                                 </div>
                             </div>
                         </div>
-                    </div> 
+                    </div>
 
                     <div class="menu-sub menu-sub-accordion">
                         <div data-kt-menu-trigger="click"
@@ -474,7 +528,7 @@
                                 </div>
                             </div>
                         </div>
-                    </div> 
+                    </div>
 
                     <div class="menu-sub menu-sub-accordion">
                         <div data-kt-menu-trigger="click"
@@ -500,7 +554,7 @@
                     </div>
 
                 </div>
-            </div>
+            </div> 
         </div>
     </div>
 </div>
