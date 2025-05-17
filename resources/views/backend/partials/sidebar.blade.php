@@ -258,7 +258,7 @@
                     </div>
                 </div>
                  <div data-kt-menu-trigger="click"
-                    class="menu-item {{ request()->routeIs(['admin.cms.home.choose.index','admin.cms.more_gives.purpose.index','admin.cms.banner.index','admin.cms.overview.index','admin.cms.commercial.choose.index','admin.cms.join.choose.index','admin.cms.buying.why_buying.index','admin.cms.selling.why_selling.index','admin.cms.commercial.properties.index','admin.cms.join.why.index','admin.cms.join.mission.index']) ? 'active show' : '' }} menu-accordion">
+                    class="menu-item {{ request()->routeIs(['admin.cms.home.choose.index','admin.cms.more_gives.purpose.index','admin.cms.banner.index','admin.cms.overview.index','admin.cms.commercial.choose.index','admin.cms.join.choose.index','admin.cms.buying.why_buying.index','admin.cms.selling.why_selling.index','admin.cms.commercial.properties.index','admin.cms.join.why.index','admin.cms.join.mission.index','admin.cms.united_real_state.introduce.index','admin.cms.united_real_state.leader.index','admin.cms.about.more_gives.index']) ? 'active show' : '' }} menu-accordion">
                     <span class="menu-link">
                         <span class="menu-icon">
                             <i class="fa-solid fa-list-check" style="font-size:20px;"></i>
@@ -390,6 +390,41 @@
                                             <span class="bullet bullet-dot"></span>
                                         </span>
                                         <span class="menu-title">Why Selling</span>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="menu-sub menu-sub-accordion">
+                                <div class="menu-item">
+                                    <a href="{{ route('admin.cms.united_real_state.introduce.index') }}"
+                                        class="menu-link {{ request()->routeIs('admin.cms.united_real_state.introduce.index') ? 'active' : '' }}">
+                                        <span class="menu-bullet">
+                                            <span class="bullet bullet-dot"></span>
+                                        </span>
+                                        <span class="menu-title">United Introduce</span>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="menu-sub menu-sub-accordion">
+                                <div class="menu-item">
+                                    <a href="{{ route('admin.cms.united_real_state.leader.index') }}"
+                                        class="menu-link {{ request()->routeIs('admin.cms.united_real_state.leader.index') ? 'active' : '' }}">
+                                        <span class="menu-bullet">
+                                            <span class="bullet bullet-dot"></span>
+                                        </span>
+                                        <span class="menu-title">United Leader</span>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="menu-sub menu-sub-accordion">
+                                <div class="menu-item">
+                                    <a href="{{ route('admin.cms.about.more_gives.index') }}"
+                                        class="menu-link {{ request()->routeIs('admin.cms.about.more_gives.index') ? 'active' : '' }}">
+                                        <span class="menu-bullet">
+                                            <span class="bullet bullet-dot"></span>
+                                        </span>
+                                        <span class="menu-title">About More Gives</span>
                                     </a>
                                 </div>
                             </div>

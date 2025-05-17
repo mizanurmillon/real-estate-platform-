@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Http\Controllers\Web\Backend\CMS\UnitedRealState\UnitedRealStateLeaderController;
 use App\Models\User;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -30,5 +31,8 @@ class DatabaseSeeder extends Seeder
         $this->call(CommercialAndJoinChooseSeeder::class);
         $this->call(WhyBuyingSeeder::class);
         $this->call(JoinMissionSeeder::class);
+        $this->call(UnitedIntroduceSeeder::class);
+        $this->call(UnitedRealStateLeaderSeeder::class);
+        $this->call(AboutMoreGivesSeeder::class);
     }
 }

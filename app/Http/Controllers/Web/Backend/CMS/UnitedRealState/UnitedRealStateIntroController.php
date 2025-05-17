@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Validator;
 class  UnitedRealStateIntroController extends Controller
 {
     public function index(Request $request){
-        
+
         if($request->ajax()){
             $data=CMS::select(['id','title','description','image_url','status'])->where('section_name',SectionEnum::UNITED_REAL_STATE_INTRODUCES)->where("page_name",PageEnum::UNITED_REAL_STATE)->get();
             // dd($data);
@@ -52,13 +52,13 @@ class  UnitedRealStateIntroController extends Controller
                 })
                 ->rawColumns(['action','title','description','status'])
                 ->make();
-        
+
         }
         $data=CMS::where('section_name',SectionEnum::UNITED_REAL_STATE_INTRODUCE)->where("page_name",PageEnum::UNITED_REAL_STATE)->first();
 
         return view('backend.layouts.cms.united_real_state.introduce.index',compact('data'));
     }
-    
+
     public function create(){
         return view('backend.layouts.cms.united_real_state.introduce.create');
     }
@@ -76,7 +76,7 @@ class  UnitedRealStateIntroController extends Controller
 
         $image_url_name =  null;
             if ($request->hasFile('image_url')) {
-                $image_url_name = uploadImage($request->file('image_url'), 'united_real_state/introduce');              
+                $image_url_name = uploadImage($request->file('image_url'), 'united_real_state/introduce');
             }
 
         CMS::create([
@@ -109,7 +109,7 @@ class  UnitedRealStateIntroController extends Controller
             if ($validator->fails()){
                 if ($validator->fails()) {
                     return redirect()->back()->withErrors($validator)->withInput();
-                }     
+                }
             }
 
 
@@ -124,9 +124,9 @@ class  UnitedRealStateIntroController extends Controller
                     if (file_exists($previousImagePath)) {
                         unlink($previousImagePath);
                     }
-                }            
+                }
             }
-            
+
             $data->update([
                 "page_name"=>PageEnum::UNITED_REAL_STATE,
                 "section_name"=>SectionEnum::UNITED_REAL_STATE_INTRODUCES,
@@ -144,9 +144,9 @@ class  UnitedRealStateIntroController extends Controller
     public function destroy($id){
         $data = CMS::findOrFail($id);
 
-        
+
         $data->delete();
-        
+
         return response()->json([
             't-success' => true,
             'message'   => 'Deleted successfully.',
@@ -188,15 +188,15 @@ class  UnitedRealStateIntroController extends Controller
             if ($validator->fails()){
                 if ($validator->fails()) {
                     return redirect()->back()->withErrors($validator)->withInput();
-                }     
+                }
             }
 
-            
+
 
 
             CMS::updateOrCreate(
                 ['page_name'=> PageEnum::UNITED_REAL_STATE,'section_name'=>SectionEnum::UNITED_REAL_STATE_INTRODUCE],
-                [   
+                [
                     'page_name'=>PageEnum::UNITED_REAL_STATE,
                     'section_name'=>SectionEnum::UNITED_REAL_STATE_INTRODUCE,
                     'title'=> $request->title,

@@ -24,7 +24,7 @@ class WhyBuyingSeeder extends Seeder
                     "page_name"=>"buying",
                     "section_name"=>"why_buying",
                     "title"=>"Personalized Guidance",
-                    "description"=>"We understand that every buyer’s journey is unique. That’s why we take time to listen carefully to your needs, preferences, and budget.",
+                    "description"=>"We understand that every buyers journey is unique. Thats why we take time to listen carefully to your needs, preferences, and budget.",
                     "image_url"=> "uploads/buying/why_buying/abc.jpg",
                 ],[
                     "page_name"=>"buying",
@@ -36,13 +36,13 @@ class WhyBuyingSeeder extends Seeder
                     "page_name"=>"buying",
                     "section_name"=>"why_buying",
                     "title"=>"Streamlined Process",
-                    "description"=>"We handle the details so you don’t have to stress. From helping you get pre-approved with trusted lenders, to arranging home inspections, appraisals, and paperwork, we ensure that every step is coordinated smoothly. ",
+                    "description"=>"We handle the details so you dont have to stress. From helping you get pre-approved with trusted lenders, to arranging home inspections, appraisals, and paperwork, we ensure that every step is coordinated smoothly. ",
                     "image_url"=> "uploads/buying/why_buying/abc.jpg",
                 ],
 
 
 
-                
+
                 [
                     "page_name"=>"selling",
                     "section_name"=>"why_selling",
@@ -79,7 +79,7 @@ class WhyBuyingSeeder extends Seeder
                     "image_url"=> "uploads/selling/why_selling/abc.jpg",
                 ],
 
-                
+
             ]);
     }
 }

@@ -3,7 +3,7 @@
 namespace App\Enums;
 
 enum SectionEnum: string
-{   
+{
     case BANNER="banner";
     case HOME_CHOOSE = "home_choose";
     case OVERVIEW = "overview";
@@ -19,6 +19,8 @@ enum SectionEnum: string
     case JOIN_MISSIONS = "join_missions";
 
     case UNITED_REAL_STATE_INTRODUCES = "united_real_state_introduces";
-    
+
     case UNITED_REAL_STATE_INTRODUCE = "united_real_state_introduce";
+    case UNITED_REAL_STATE_LEADER = "united_real_state_leader";
+    case ABOUT_MORE_GIVES="about_more_gives";
 }

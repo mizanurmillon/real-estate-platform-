@@ -1,6 +1,7 @@
 <?php
 
-
+use App\Http\Controllers\Web\Backend\CMS\About\AboutMoreGivesController;
+use App\Http\Controllers\Web\Backend\CMS\UnitedRealState\UnitedRealStateLeaderController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Web\Backend\FaqController;
 use App\Http\Controllers\Web\Backend\DashboardController;
@@ -15,6 +16,7 @@ use App\Http\Controllers\Web\Backend\CMS\Commercial\CommercialChooseController;
 use App\Http\Controllers\Web\Backend\CMS\Commercial\CommercialPropertiesController;
 use App\Http\Controllers\Web\Backend\CMS\Join\JoinOurMissionController;
 use App\Http\Controllers\Web\Backend\CMS\Join\WhyJoinController;
+use App\Http\Controllers\Web\Backend\CMS\UnitedRealState\UnitedRealStateIntroController;
 
 Route::get('/dashboard', [DashboardController::class, 'index'])->name('admin.dashboard');
 
@@ -46,7 +48,7 @@ Route::prefix('cms')->name('admin.cms.')->group(function () {
         Route::get('/', 'index')->name('index');
         Route::post('/update','update')->name('update');
     });
-    
+
     Route::controller(CommercialChooseController::class)->prefix('commercial/choose')->name('commercial.choose.')->group(function (){
         Route::get('/', 'index')->name('index');
         Route::post('/update','update')->name('update');
@@ -110,6 +112,30 @@ Route::prefix('cms')->name('admin.cms.')->group(function () {
         Route::post('/update/{id}','update')->name('update');
         Route::delete('/delete/{id}','destroy')->name('destroy');
         Route::post("/change_status/{id}","changStatus")->name("change_status");
+
+        Route::post("/content","content")->name("content");
+    });
+
+    Route::controller(UnitedRealStateIntroController::class)->prefix('united_real_state/introduce')->name('united_real_state.introduce.')->group(function (){
+        Route::get('/', 'index')->name('index');
+        Route::get("/create","create")->name("create");
+        Route::post("/store","store")->name("store");
+        Route::get('/edit/{id}','edit')->name('edit');
+        Route::post('/update/{id}','update')->name('update');
+        Route::delete('/delete/{id}','destroy')->name('destroy');
+        Route::post("/change_status/{id}","changStatus")->name("change_status");
+
+        Route::post("/content","content")->name("content");
+    });
+
+     Route::controller(UnitedRealStateLeaderController::class)->prefix('united_real_state/leader')->name('united_real_state.leader.')->group(function (){
+        Route::get('/', 'index')->name('index');
+
+        Route::post("/content","content")->name("content");
+    });
+
+    Route::controller(AboutMoreGivesController::class)->prefix('about/more_gives')->name('about.more_gives.')->group(function (){
+        Route::get('/', 'index')->name('index');
 
         Route::post("/content","content")->name("content");
     });
