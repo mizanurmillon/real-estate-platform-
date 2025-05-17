@@ -1,22 +1,19 @@
 <?php
 
-use App\Http\Controllers\Web\Backend\CMS\Home\HomeChooseController;
+
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Web\Backend\FaqController;
 use App\Http\Controllers\Web\Backend\DashboardController;
-use App\Http\Controllers\Web\Backend\CMS\Home\HomeBannerController;
-use App\Http\Controllers\Web\Backend\CMS\Join\JoinBannerController;
-use App\Http\Controllers\Web\Backend\CMS\Team\TeamBannerController;
-use App\Http\Controllers\Web\Backend\CMS\About\AboutBannerController;
-use App\Http\Controllers\Web\Backend\CMS\Blog\BlogBannerController;
-use App\Http\Controllers\Web\Backend\CMS\Buying\BuyingBannerController;
-use App\Http\Controllers\Web\Backend\CMS\Contact\ContactBannerController;
-use App\Http\Controllers\Web\Backend\CMS\Selling\SellingBannerController;
-use App\Http\Controllers\Web\Backend\CMS\Commercial\CommercialBannerController;
-use App\Http\Controllers\Web\Backend\CMS\MoreGives\MoreGivesBannerController;
+use App\Http\Controllers\Web\Backend\CMS\Banner\BannerController;
+use App\Http\Controllers\Web\Backend\CMS\Home\HomeChooseController;
+use App\Http\Controllers\Web\Backend\CMS\Join\JoinChooseController;
+use App\Http\Controllers\Web\Backend\CMS\Buying\WhyBuyingController;
+use App\Http\Controllers\Web\Backend\CMS\Overview\OverviewController;
+use App\Http\Controllers\Web\Backend\CMS\Selling\WhySellingController;
 use App\Http\Controllers\Web\Backend\CMS\MoreGives\MoreGivesPurposeController;
-use App\Http\Controllers\Web\Backend\CMS\OurOffice\OurOfficeBannerController;
-use App\Http\Controllers\Web\Backend\CMS\UnitedRealState\UnitedRealStateBannerController;
+use App\Http\Controllers\Web\Backend\CMS\Commercial\CommercialChooseController;
+use App\Http\Controllers\Web\Backend\CMS\Commercial\CommercialPropertiesController;
+use App\Http\Controllers\Web\Backend\CMS\Join\WhyJoinController;
 
 Route::get('/dashboard', [DashboardController::class, 'index'])->name('admin.dashboard');
 
@@ -32,92 +29,76 @@ Route::controller(FaqController::class)->group(function () {
 });
 
 Route::prefix('cms')->name('admin.cms.')->group(function () {
-    Route::controller(HomeBannerController::class)->prefix('home/banner')->name('home.banner.')->group(function(){
-        Route::get('/', 'index')->name('index');
-        Route::get('/edit/{id}','edit')->name('edit');
-        Route::post('/update/{id}','update')->name('update');
+
+    Route::controller( BannerController::class)->prefix('banner/')->name('banner.')->group(function () {
+        Route::get('/','index')->name('index');
+        Route::get("/edit/{id}","edit")->name("edit");
+         Route::post('/update/{id}','update')->name('update');
     });
 
     Route::controller(HomeChooseController::class)->prefix('home/choose')->name('home.choose.')->group(function(){
         Route::get('/', 'index')->name('index');
-        Route::get('/edit/{id}','edit')->name('edit');
-        Route::post('/update/{id}','update')->name('update');
+        Route::post('/update','update')->name('update');
     });
 
-    Route::controller(BuyingBannerController::class)->prefix('buying/banner')->name('buying.banner.')->group(function(){
+    Route::controller(MoreGivesPurposeController::class)->prefix('more_gives/purpose')->name('more_gives.purpose.')->group(function (){
         Route::get('/', 'index')->name('index');
-        Route::get('/edit/{id}','edit')->name('edit');
-        Route::post('/update/{id}','update')->name('update');
+        Route::post('/update','update')->name('update');
     });
-
-    Route::controller(SellingBannerController::class)->prefix('selling/banner')->name('selling.banner.')->group(function(){
-        Route::get('/', 'index')->name('index');
-        Route::get('/edit/{id}','edit')->name('edit');
-        Route::post('/update/{id}','update')->name('update');
-    });
-
-    Route::controller(CommercialBannerController::class)->prefix('commercial/banner')->name('commercial.banner.')->group(function(){
-        Route::get('/', 'index')->name('index');
-        Route::get('/edit/{id}','edit')->name('edit');
-        Route::post('/update/{id}','update')->name('update');
-    });
-
-    Route::controller(ContactBannerController::class)->prefix('contact/banner')->name('contact.banner.')->group(function(){
-        Route::get('/', 'index')->name('index');
-        Route::get('/edit/{id}','edit')->name('edit');
-        Route::post('/update/{id}','update')->name('update');
-    });
-
-    Route::controller(JoinBannerController::class)->prefix('join/banner')->name('join.banner.')->group(function(){
-        Route::get('/', 'index')->name('index');
-        Route::get('/edit/{id}','edit')->name('edit');
-        Route::post('/update/{id}','update')->name('update');
-    });
-
-    Route::controller(AboutBannerController::class)->prefix('about/banner')->name('about.banner.')->group(function(){
-        Route::get('/', 'index')->name('index');
-        Route::get('/edit/{id}','edit')->name('edit');
-        Route::post('/update/{id}','update')->name('update');
-    });
-
-    Route::controller(TeamBannerController::class)->prefix('team/banner')->name('team.banner.')->group(function(){
-        Route::get('/', 'index')->name('index');
-        Route::get('/edit/{id}','edit')->name('edit');
-        Route::post('/update/{id}','update')->name('update');
-    });
-
-    Route::controller(BlogBannerController::class)->prefix('blog/banner')->name('blog.banner.')->group(function(){
-        Route::get('/', 'index')->name('index');
-        Route::get('/edit/{id}','edit')->name('edit');
-        Route::post('/update/{id}','update')->name('update');
-    });
-
-     Route::controller(MoreGivesBannerController::class)->prefix('more_gives/banner')->name('more_gives.banner.')->group(function(){
-        Route::get('/', 'index')->name('index');
-        Route::get('/edit/{id}','edit')->name('edit');
-        Route::post('/update/{id}','update')->name('update');
-    });
-
-    Route::controller(MoreGivesPurposeController::class)->prefix('more_gives/purpose')->name('more_gives.purpose.')->group(function(){
-        Route::get('/', 'index')->name('index');
-        Route::get('/edit/{id}','edit')->name('edit');
-        Route::post('/update/{id}','update')->name('update');
-    });
-
-    Route::controller(UnitedRealStateBannerController::class)->prefix('united_real_state/banner')->name('united_real_state.banner.')->group(function(){
-        Route::get('/', 'index')->name('index');
-        Route::get('/edit/{id}','edit')->name('edit');
-        Route::post('/update/{id}','update')->name('update');
-    });
-
-    Route::controller(OurOfficeBannerController::class)->prefix('our_office/banner')->name('our_office.banner.')->group(function(){
-        Route::get('/', 'index')->name('index');
-        Route::get('/edit/{id}','edit')->name('edit');
-        Route::post('/update/{id}','update')->name('update');
-    });
-
     
+    Route::controller(CommercialChooseController::class)->prefix('commercial/choose')->name('commercial.choose.')->group(function (){
+        Route::get('/', 'index')->name('index');
+        Route::post('/update','update')->name('update');
+    });
+    Route::controller(JoinChooseController::class)->prefix('join/choose')->name('join.choose.')->group(function (){
+        Route::get('/', 'index')->name('index');
+        Route::post('/update','update')->name('update');
+    });
+    Route::controller(OverviewController::class)->prefix('overview/')->name('overview.')->group(function (){
+        Route::get('/', 'index')->name('index');
+        Route::get('/edit/{id}','edit')->name('edit');
+        Route::post('/update/{id}','update')->name('update');
+    });
 
-    
+
+    Route::controller(WhyBuyingController::class)->prefix('buying/why_buying')->name('buying.why_buying.')->group(function (){
+        Route::get('/', 'index')->name('index');
+        Route::get("/create","create")->name("create");
+        Route::post("/store","store")->name("store");
+        Route::get('/edit/{id}','edit')->name('edit');
+        Route::post('/update/{id}','update')->name('update');
+        Route::delete('/delete/{id}','destroy')->name('destroy');
+        Route::post("/change_status/{id}","changStatus")->name("change_status");
+    });
+
+    Route::controller(WhySellingController::class)->prefix('selling/why_selling')->name('selling.why_selling.')->group(function (){
+        Route::get('/', 'index')->name('index');
+        Route::get("/create","create")->name("create");
+        Route::post("/store","store")->name("store");
+        Route::get('/edit/{id}','edit')->name('edit');
+        Route::post('/update/{id}','update')->name('update');
+        Route::delete('/delete/{id}','destroy')->name('destroy');
+        Route::post("/change_status/{id}","changStatus")->name("change_status");
+    });
+
+    Route::controller(CommercialPropertiesController::class)->prefix('commercial/properties')->name('commercial.properties.')->group(function (){
+        Route::get('/', 'index')->name('index');
+        Route::get("/create","create")->name("create");
+        Route::post("/store","store")->name("store");
+        Route::get('/edit/{id}','edit')->name('edit');
+        Route::post('/update/{id}','update')->name('update');
+        Route::delete('/delete/{id}','destroy')->name('destroy');
+        Route::post("/change_status/{id}","changStatus")->name("change_status");
+    });
+
+    Route::controller(WhyJoinController::class)->prefix('join/why')->name('join.why.')->group(function (){
+        Route::get('/', 'index')->name('index');
+        Route::get("/create","create")->name("create");
+        Route::post("/store","store")->name("store");
+        Route::get('/edit/{id}','edit')->name('edit');
+        Route::post('/update/{id}','update')->name('update');
+        Route::delete('/delete/{id}','destroy')->name('destroy');
+        Route::post("/change_status/{id}","changStatus")->name("change_status");
+    });
 
 });

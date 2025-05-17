@@ -39,25 +39,118 @@
     <section>
         <div class="container-fluid">
             <div class="row">
-                <div class="col-12">
-                    <div class="bg-white p-5">
-                        <div class="table-wrapper table-responsive mt-5">
-                            <table id="data-table" class="table table-bordered mt-5">
-                                <thead>
-                                    <tr>
-                                        <th>#</th>
-                                        <th>Title</th>
-                                       
-                                        <th>Description</th>
-                                         <th>Image</th>
-                                        <th class="text-center">Actions</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {{-- Dynamic Data --}}
-                                </tbody>
-                            </table>
-                        </div>
+                <div class="col-md-12">
+                    <div class="card card-body">
+                        <h1 class="mb-4">Edit Home Choose</h1>
+                        <form action="{{ route('admin.cms.home.choose.update', $data->id) }}" method="POST" enctype="multipart/form-data">
+                            @csrf
+                            <div class="row">
+                                <div class="col-md-6 mt-4">
+                                    <label for="title" class="form-label">Title</label>
+
+                                        <input type="text" name="title"  class="form-control @error('title') is-invalid @enderror"
+                                        placeholder="Enter Title" value="{{ old('title',$data->title) }}">
+                                    @error('title')
+                                        <span class="invalid-feedback" role="alert">
+                                            <strong>{{ $message }}</strong>
+                                        </span>
+                                    @enderror
+                                </div>
+                                <div class="col-md-3 mt-4">
+                                    <label for="button_text" class="form-label">Button Text</label>
+
+                                        <input type="text" name="button_text"  class="form-control @error('button_text') is-invalid @enderror"
+                                        placeholder="Enter Button text" value="{{ old('button_text',$data->button_text) }}">
+                                    @error('button_text')
+                                        <span class="invalid-feedback" role="alert">
+                                            <strong>{{ $message }}</strong>
+                                        </span>
+                                    @enderror
+                                </div>
+                                <div class="col-md-3 mt-4">
+                                    <label for="button_link" class="form-label">Button Link</label>
+
+                                        <input type="text" name="button_link"  class="form-control @error('button_link') is-invalid @enderror"
+                                        placeholder="Enter Button Link" value="{{ old('button_link',$data->button_link) }}">
+                                    @error('button_link')
+                                        <span class="invalid-feedback" role="alert">
+                                            <strong>{{ $message }}</strong>
+                                        </span>
+                                    @enderror
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-3 mt-4">
+                                    <div class="input-style-1">
+                                        <label for="section_image1" class="mb-2">Section Image 1:</label>
+                                        <input type="file" class="dropify @error('section_image1') is-invalid @enderror"
+                                            name="section_image1" id="section_image1"
+                                            data-default-file="@isset($data){{ asset($data->section_image1) }}@endisset" />
+                                    </div>
+                                    @error('section_image1')
+                                        <span class="text-danger" role="alert">
+                                            <strong>{{ $message }}</strong>
+                                        </span>
+                                    @enderror
+                                </div>
+                                <div class="col-md-3 mt-4">
+                                    <div class="input-style-1">
+                                        <label for="section_image2" class="mb-2">Section Image 2:</label>
+                                        <input type="file" class="dropify @error('section_image2') is-invalid @enderror"
+                                            name="section_image2" id="section_image2"
+                                            data-default-file="@isset($data){{ asset($data->section_image2) }}@endisset" />
+                                    </div>
+                                    @error('section_image2')
+                                        <span class="text-danger" role="alert">
+                                            <strong>{{ $message }}</strong>
+                                        </span>
+                                    @enderror
+                                </div>
+                                <div class="col-md-3 mt-4">
+                                    <div class="input-style-1">
+                                        <label for="section_image3" class="mb-2">Section Image 3:</label>
+                                        <input type="file" class="dropify @error('section_image3') is-invalid @enderror"
+                                            name="section_image3" id="section_image3"
+                                            data-default-file="@isset($data){{ asset($data->section_image3) }}@endisset" />
+                                    </div>
+                                    @error('section_image3')
+                                        <span class="text-danger" role="alert">
+                                            <strong>{{ $message }}</strong>
+                                        </span>
+                                    @enderror
+                                </div>
+                                <div class="col-md-3 mt-4">
+                                    <div class="input-style-1">
+                                        <label for="section_image4" class="mb-2">Section Image 4:</label>
+                                        <input type="file" class="dropify @error('section_image4') is-invalid @enderror"
+                                            name="section_image4" id="section_image4"
+                                            data-default-file="@isset($data){{ asset($data->section_image4) }}@endisset" />
+                                    </div>
+                                    @error('section_image4')
+                                        <span class="text-danger" role="alert">
+                                            <strong>{{ $message }}</strong>
+                                        </span>
+                                    @enderror
+                                </div>
+                            </div>
+
+                            
+                            <div class=" mt-4">
+                                    <label for="description" class="form-label">description</label>
+                                    <textarea name="description" id="description" class="form-control @error('description') is-invalid @enderror"
+                                        placeholder="Enter Description" rows="7">{{ $data->description }}</textarea>
+                                    @error('description')
+                                        <span class="invalid-feedback" role="alert">
+                                            <strong>{{ $message }}</strong>
+                                        </span>
+                                    @enderror
+                            </div>
+                            <div class="mt-4">
+                                <input type="submit" class="btn btn-primary btn-lg" value="Submit">
+                                <a href="{{ route('admin.cms.home.choose.index') }}" class="btn btn-danger btn-lg">Back</a>
+                            </div>
+                        </form>
                     </div>
                 </div>
             </div>
@@ -84,79 +177,6 @@
                 console.error(error);
             });
 
-            $(document).ready(function() {
-
-        $.ajaxSetup({
-            headers: {
-                "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
-            }
-        });
-        if (!$.fn.DataTable.isDataTable('#data-table')) {
-            let dTable = $('#data-table').DataTable({
-                order: [],
-                lengthMenu: [
-                    [10, 25, 50, 100, -1],
-                    [10, 25, 50, 100, "All"]
-                ],
-                processing: true,
-                responsive: true,
-                serverSide: true,
-
-                language: {
-                    processing: `<div class="text-center">
-                        <img src="{{ asset('default/loader.gif') }}" alt="Loader" style="width: 50px;">
-                        </div>`
-                },
-
-                scroller: {
-                    loadingIndicator: false
-                },
-                pagingType: "full_numbers",
-                dom: "<'row justify-content-between table-topbar'<'col-md-4 col-sm-3'l><'col-md-5 col-sm-5 px-0'f>>tipr",
-                ajax: {
-                    url: "{{ route('admin.cms.home.choose.index') }}",
-                    type: "GET",
-                },
-
-                columns: [{
-                        data: 'DT_RowIndex',
-                        name: 'DT_RowIndex',
-                        orderable: false,
-                        searchable: false
-                    },
-                    {
-                        data: 'title',
-                        name: 'title',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'description',
-                        name: 'description',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'section_image1',
-                        name: 'section_image1',
-                        orderable: true,
-                        searchable: true
-                    },
-                   
-                    {
-                        data: 'action',
-                        name: 'action',
-                        orderable: false,
-                        searchable: false
-                    },
-                ],
-            });
-
-            dTable.buttons().container().appendTo('#file_exports');
-            new DataTable('#example', {
-                responsive: true
-            });
-        }
-    });
+         
     </script>
 @endpush

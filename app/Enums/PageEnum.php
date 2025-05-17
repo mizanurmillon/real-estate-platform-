@@ -16,4 +16,5 @@ enum PageEnum: string
     case SELLING = "selling";
     case TEAM = "team";
     case UNITED_REAL_STATE="united_real_state";
+    
 }

@@ -270,14 +270,14 @@
                         <div data-kt-menu-trigger="click"
                             class="menu-item {{ request()->routeIs(['admin.cms.home.banner.index', 'admin.cms.home.choose.index']) ? 'active show' : '' }} menu-accordion">
                             <span class="menu-link">
-                                <span class="menu-title">Home</span>
+                                <span class="menu-title">Banner</span>
                                 <span class="menu-arrow"></span>
                             </span>
 
                             <div class="menu-sub menu-sub-accordion">
                                 <div class="menu-item">
-                                    <a href="{{ route('admin.cms.home.banner.index') }}"
-                                        class="menu-link {{ request()->routeIs('admin.cms.home.banner.index') ? 'active' : '' }}">
+                                    <a href="{{ route('admin.cms.banner.index') }}"
+                                        class="menu-link {{ request()->routeIs('admin.cms.banner.index') ? 'active' : '' }}">
                                         <span class="menu-bullet">
                                             <span class="bullet bullet-dot"></span>
                                         </span>
@@ -285,6 +285,41 @@
                                     </a>
                                 </div>
                             </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-sub menu-sub-accordion">
+                        <div data-kt-menu-trigger="click"
+                            class="menu-item {{ request()->routeIs(['admin.cms.overview.index']) ? 'active show' : '' }} menu-accordion">
+                            <span class="menu-link">
+                                <span class="menu-title">Overview</span>
+                                <span class="menu-arrow"></span>
+                            </span>
+
+                            <div class="menu-sub menu-sub-accordion">
+                                <div class="menu-item">
+                                    <a href="{{ route('admin.cms.overview.index') }}"
+                                        class="menu-link {{ request()->routeIs('admin.cms.overview.index') ? 'active' : '' }}">
+                                        <span class="menu-bullet">
+                                            <span class="bullet bullet-dot"></span>
+                                        </span>
+                                        <span class="menu-title">Overview</span>
+                                    </a>
+                                </div>
+                            </div>
+                            
+                        </div>
+                    </div>
+
+                    <div class="menu-sub menu-sub-accordion">
+                        <div data-kt-menu-trigger="click"
+                            class="menu-item {{ request()->routeIs(['admin.cms.home.choose.index']) ? 'active show' : '' }} menu-accordion">
+                            <span class="menu-link">
+                                <span class="menu-title">Home</span>
+                                <span class="menu-arrow"></span>
+                            </span>
+
+                           
 
                             <div class="menu-sub menu-sub-accordion">
                                 <div class="menu-item">
@@ -301,198 +336,16 @@
 
                         </div>
                     </div>
-
                     <div class="menu-sub menu-sub-accordion">
                         <div data-kt-menu-trigger="click"
-                            class="menu-item {{ request()->routeIs(['admin.cms.buying.banner.index']) ? 'active show' : '' }} menu-accordion">
+                            class="menu-item {{ request()->routeIs(['admin.cms.more_gives.purpose.index']) ? 'active show' : '' }} menu-accordion">
                             <span class="menu-link">
-                                <span class="menu-title">Buying</span>
+                                <span class="menu-title">More Gives</span>
                                 <span class="menu-arrow"></span>
                             </span>
-                            <div class="menu-sub menu-sub-accordion">
-                                <div class="menu-item">
-                                    <a href="{{ route('admin.cms.buying.banner.index') }}"
-                                        class="menu-link {{ request()->routeIs('admin.cms.buying.banner.index') ? 'active' : '' }}">
-                                        <span class="menu-bullet">
-                                            <span class="bullet bullet-dot"></span>
-                                        </span>
-                                        <span class="menu-title">Banner</span>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
 
-                    <div class="menu-sub menu-sub-accordion">
-                        <div data-kt-menu-trigger="click"
-                            class="menu-item {{ request()->routeIs(['admin.cms.selling.banner.index']) ? 'active show' : '' }} menu-accordion">
-                            <span class="menu-link">
-                                <span class="menu-title">Selling</span>
-                                <span class="menu-arrow"></span>
-                            </span>
-                            <div class="menu-sub menu-sub-accordion">
-                                <div class="menu-item">
-                                    <a href="{{ route('admin.cms.selling.banner.index') }}"
-                                        class="menu-link {{ request()->routeIs('admin.cms.selling.banner.index') ? 'active' : '' }}">
-                                        <span class="menu-bullet">
-                                            <span class="bullet bullet-dot"></span>
-                                        </span>
-                                        <span class="menu-title">Banner</span>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                           
 
-                    <div class="menu-sub menu-sub-accordion">
-                        <div data-kt-menu-trigger="click"
-                            class="menu-item {{ request()->routeIs(['admin.cms.commercial.banner.index']) ? 'active show' : '' }} menu-accordion">
-                            <span class="menu-link">
-                                <span class="menu-title">Commercial</span>
-                                <span class="menu-arrow"></span>
-                            </span>
-                            <div class="menu-sub menu-sub-accordion">
-                                <div class="menu-item">
-                                    <a href="{{ route('admin.cms.commercial.banner.index') }}"
-                                        class="menu-link {{ request()->routeIs('admin.cms.commercial.banner.index') ? 'active' : '' }}">
-                                        <span class="menu-bullet">
-                                            <span class="bullet bullet-dot"></span>
-                                        </span>
-                                        <span class="menu-title">Banner</span>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="menu-sub menu-sub-accordion">
-                        <div data-kt-menu-trigger="click"
-                            class="menu-item {{ request()->routeIs(['admin.cms.contact.banner.index']) ? 'active show' : '' }} menu-accordion">
-                            <span class="menu-link">
-                                <span class="menu-title">Contact</span>
-                                <span class="menu-arrow"></span>
-                            </span>
-                            <div class="menu-sub menu-sub-accordion">
-                                <div class="menu-item">
-                                    <a href="{{ route('admin.cms.contact.banner.index') }}"
-                                        class="menu-link {{ request()->routeIs('admin.cms.contact.banner.index') ? 'active' : '' }}">
-                                        <span class="menu-bullet">
-                                            <span class="bullet bullet-dot"></span>
-                                        </span>
-                                        <span class="menu-title">Banner</span>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="menu-sub menu-sub-accordion">
-                        <div data-kt-menu-trigger="click"
-                            class="menu-item {{ request()->routeIs(['admin.cms.join.banner.index']) ? 'active show' : '' }} menu-accordion">
-                            <span class="menu-link">
-                                <span class="menu-title">Join</span>
-                                <span class="menu-arrow"></span>
-                            </span>
-                            <div class="menu-sub menu-sub-accordion">
-                                <div class="menu-item">
-                                    <a href="{{ route('admin.cms.join.banner.index') }}"
-                                        class="menu-link {{ request()->routeIs('admin.cms.join.banner.index') ? 'active' : '' }}">
-                                        <span class="menu-bullet">
-                                            <span class="bullet bullet-dot"></span>
-                                        </span>
-                                        <span class="menu-title">Banner</span>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="menu-sub menu-sub-accordion">
-                        <div data-kt-menu-trigger="click"
-                            class="menu-item {{ request()->routeIs(['admin.cms.about.banner.index']) ? 'active show' : '' }} menu-accordion">
-                            <span class="menu-link">
-                                <span class="menu-title">About</span>
-                                <span class="menu-arrow"></span>
-                            </span>
-                            <div class="menu-sub menu-sub-accordion">
-                                <div class="menu-item">
-                                    <a href="{{ route('admin.cms.about.banner.index') }}"
-                                        class="menu-link {{ request()->routeIs('admin.cms.about.banner.index') ? 'active' : '' }}">
-                                        <span class="menu-bullet">
-                                            <span class="bullet bullet-dot"></span>
-                                        </span>
-                                        <span class="menu-title">Banner</span>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="menu-sub menu-sub-accordion">
-                        <div data-kt-menu-trigger="click"
-                            class="menu-item {{ request()->routeIs(['admin.cms.team.banner.index']) ? 'active show' : '' }} menu-accordion">
-                            <span class="menu-link">
-                                <span class="menu-title">Team</span>
-                                <span class="menu-arrow"></span>
-                            </span>
-                            <div class="menu-sub menu-sub-accordion">
-                                <div class="menu-item">
-                                    <a href="{{ route('admin.cms.team.banner.index') }}"
-                                        class="menu-link {{ request()->routeIs('admin.cms.team.banner.index') ? 'active' : '' }}">
-                                        <span class="menu-bullet">
-                                            <span class="bullet bullet-dot"></span>
-                                        </span>
-                                        <span class="menu-title">Banner</span>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="menu-sub menu-sub-accordion">
-                        <div data-kt-menu-trigger="click"
-                            class="menu-item {{ request()->routeIs(['admin.cms.blog.banner.index']) ? 'active show' : '' }} menu-accordion">
-                            <span class="menu-link">
-                                <span class="menu-title">
-                                    Blog
-                                </span>
-                                <span class="menu-arrow"></span>
-                            </span>
-                            <div class="menu-sub menu-sub-accordion">
-                                <div class="menu-item">
-                                    <a href="{{ route('admin.cms.blog.banner.index') }}"
-                                        class="menu-link {{ request()->routeIs('admin.cms.blog.banner.index') ? 'active' : '' }}">
-                                        <span class="menu-bullet">
-                                            <span class="bullet bullet-dot"></span>
-                                        </span>
-                                        <span class="menu-title">Banner</span>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-
-                    <div class="menu-sub menu-sub-accordion">
-                        <div data-kt-menu-trigger="click"
-                            class="menu-item {{ request()->routeIs(['admin.cms.more_gives.banner.index', 'admin.cms.more_gives.purpose.index']) ? 'active show' : '' }} menu-accordion">
-                            <span class="menu-link">
-                                <span class="menu-title">
-                                    More Gives
-                                </span>
-                                <span class="menu-arrow"></span>
-                            </span>
-                            <div class="menu-sub menu-sub-accordion">
-                                <div class="menu-item">
-                                    <a href="{{ route('admin.cms.more_gives.banner.index') }}"
-                                        class="menu-link {{ request()->routeIs('admin.cms.more_gives.banner.index') ? 'active' : '' }}">
-                                        <span class="menu-bullet">
-                                            <span class="bullet bullet-dot"></span>
-                                        </span>
-                                        <span class="menu-title">Banner</span>
-                                    </a>
-                                </div>
-                            </div>
                             <div class="menu-sub menu-sub-accordion">
                                 <div class="menu-item">
                                     <a href="{{ route('admin.cms.more_gives.purpose.index') }}"
@@ -500,7 +353,7 @@
                                         <span class="menu-bullet">
                                             <span class="bullet bullet-dot"></span>
                                         </span>
-                                        <span class="menu-title">Purpose</span>
+                                        <span class="menu-title">Our Purpose</span>
                                     </a>
                                 </div>
                             </div>
@@ -509,21 +362,33 @@
 
                     <div class="menu-sub menu-sub-accordion">
                         <div data-kt-menu-trigger="click"
-                            class="menu-item {{ request()->routeIs(['admin.cms.united_real_state.banner.index']) ? 'active show' : '' }} menu-accordion">
+                            class="menu-item {{ request()->routeIs(['admin.cms.commercial.choose.index','admin.cms.commercial.properties.index']) ? 'active show' : '' }} menu-accordion">
                             <span class="menu-link">
-                                <span class="menu-title">
-                                    United Real State
-                                </span>
+                                <span class="menu-title">Commercial</span>
                                 <span class="menu-arrow"></span>
                             </span>
+
+                           
+
                             <div class="menu-sub menu-sub-accordion">
                                 <div class="menu-item">
-                                    <a href="{{ route('admin.cms.united_real_state.banner.index') }}"
-                                        class="menu-link {{ request()->routeIs('admin.cms.united_real_state.banner.index') ? 'active' : '' }}">
+                                    <a href="{{ route('admin.cms.commercial.choose.index') }}"
+                                        class="menu-link {{ request()->routeIs('admin.cms.commercial.choose.index') ? 'active' : '' }}">
                                         <span class="menu-bullet">
                                             <span class="bullet bullet-dot"></span>
                                         </span>
-                                        <span class="menu-title">Banner</span>
+                                        <span class="menu-title">Why Choose</span>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="menu-sub menu-sub-accordion">
+                                <div class="menu-item">
+                                    <a href="{{ route('admin.cms.commercial.properties.index') }}"
+                                        class="menu-link {{ request()->routeIs('admin.cms.commercial.properties.index') ? 'active' : '' }}">
+                                        <span class="menu-bullet">
+                                            <span class="bullet bullet-dot"></span>
+                                        </span>
+                                        <span class="menu-title">Properties</span>
                                     </a>
                                 </div>
                             </div>
@@ -532,29 +397,85 @@
 
                     <div class="menu-sub menu-sub-accordion">
                         <div data-kt-menu-trigger="click"
-                            class="menu-item {{ request()->routeIs(['admin.cms.our_office.banner.index']) ? 'active show' : '' }} menu-accordion">
+                            class="menu-item {{ request()->routeIs(['admin.cms.join.choose.index','admin.cms.join.why.index']) ? 'active show' : '' }} menu-accordion">
                             <span class="menu-link">
-                                <span class="menu-title">
-                                    Our Office
-                                </span>
+                                <span class="menu-title">Join</span>
                                 <span class="menu-arrow"></span>
                             </span>
+
+                           
+
                             <div class="menu-sub menu-sub-accordion">
                                 <div class="menu-item">
-                                    <a href="{{ route('admin.cms.our_office.banner.index') }}"
-                                        class="menu-link {{ request()->routeIs('admin.cms.our_office.banner.index') ? 'active' : '' }}">
+                                    <a href="{{ route('admin.cms.join.choose.index') }}"
+                                        class="menu-link {{ request()->routeIs('admin.cms.join.choose.index') ? 'active' : '' }}">
                                         <span class="menu-bullet">
                                             <span class="bullet bullet-dot"></span>
                                         </span>
-                                        <span class="menu-title">Banner</span>
+                                        <span class="menu-title">Why Choose</span>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="menu-sub menu-sub-accordion">
+                                <div class="menu-item">
+                                    <a href="{{ route('admin.cms.join.why.index') }}"
+                                        class="menu-link {{ request()->routeIs('admin.cms.join.choose.index') ? 'active' : '' }}">
+                                        <span class="menu-bullet">
+                                            <span class="bullet bullet-dot"></span>
+                                        </span>
+                                        <span class="menu-title">Why Join</span>
                                     </a>
                                 </div>
                             </div>
                         </div>
                     </div>
+
+                    <div class="menu-sub menu-sub-accordion">
+                        <div data-kt-menu-trigger="click"
+                            class="menu-item {{ request()->routeIs(['admin.cms.buying.why_buying.index']) ? 'active show' : '' }} menu-accordion">
+                            <span class="menu-link">
+                                <span class="menu-title">Buying</span>
+                                <span class="menu-arrow"></span>
+                            </span>
+                            <div class="menu-sub menu-sub-accordion">
+                                <div class="menu-item">
+                                    <a href="{{ route('admin.cms.buying.why_buying.index') }}"
+                                        class="menu-link {{ request()->routeIs('admin.cms.buying.why_buying.index') ? 'active' : '' }}">
+                                        <span class="menu-bullet">
+                                            <span class="bullet bullet-dot"></span>
+                                        </span>
+                                        <span class="menu-title">Why Buying</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-sub menu-sub-accordion">
+                        <div data-kt-menu-trigger="click"
+                            class="menu-item {{ request()->routeIs(['admin.cms.selling.why_selling.index']) ? 'active show' : '' }} menu-accordion">
+                            <span class="menu-link">
+                                <span class="menu-title">Selling</span>
+                                <span class="menu-arrow"></span>
+                            </span>
+                            <div class="menu-sub menu-sub-accordion">
+                                <div class="menu-item">
+                                    <a href="{{ route('admin.cms.selling.why_selling.index') }}"
+                                        class="menu-link {{ request()->routeIs('admin.cms.selling.why_selling.index') ? 'active' : '' }}">
+                                        <span class="menu-bullet">
+                                            <span class="bullet bullet-dot"></span>
+                                        </span>
+                                        <span class="menu-title">Why Selling</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
 
                 </div>
-            </div> 
+                
+            </div>
         </div>
     </div>
 </div>

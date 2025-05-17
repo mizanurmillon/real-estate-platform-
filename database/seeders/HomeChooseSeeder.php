@@ -23,6 +23,8 @@ class HomeChooseSeeder extends Seeder
                 "section_image2"=>"uploads/home/choose/03ec94a80cebb5d29c07be54489e13a2f9956a41.jpg",
                 "section_image3"=>"uploads/home/choose/102db8816dd1f8dc00e5ee1d97693b9338abf59f.jpg",
                 "section_image4"=>"uploads/home/choose/221089836a95352114e802c2e6bcbb49f8f1993d.jpg",
+                "button_text"=>"Button Text",
+                "button_link" => "Button Link",
             ],
             [
                 "page_name"=>"more_gives",
@@ -33,6 +35,8 @@ class HomeChooseSeeder extends Seeder
                 "section_image2"=>"uploads/more_gives/purpose/47c871ba2cebb3ac676fa245f8567686380bec44.jpg",
                 "section_image3"=>"uploads/more_gives/purpose/97e762e019a3a76211cc6b2be87c6422f75987c3.jpg",
                 "section_image4"=>"uploads/more_gives/purpose/525ec98ad6fd580ce54149a9b744aae6cfc4adbd.jpg",
+                "button_text"=>null,
+                "button_link" => null
             ]
         ]);
     }
