@@ -13,6 +13,7 @@ use App\Http\Controllers\Web\Backend\CMS\Selling\WhySellingController;
 use App\Http\Controllers\Web\Backend\CMS\MoreGives\MoreGivesPurposeController;
 use App\Http\Controllers\Web\Backend\CMS\Commercial\CommercialChooseController;
 use App\Http\Controllers\Web\Backend\CMS\Commercial\CommercialPropertiesController;
+use App\Http\Controllers\Web\Backend\CMS\Join\JoinOurMissionController;
 use App\Http\Controllers\Web\Backend\CMS\Join\WhyJoinController;
 
 Route::get('/dashboard', [DashboardController::class, 'index'])->name('admin.dashboard');
@@ -99,6 +100,18 @@ Route::prefix('cms')->name('admin.cms.')->group(function () {
         Route::post('/update/{id}','update')->name('update');
         Route::delete('/delete/{id}','destroy')->name('destroy');
         Route::post("/change_status/{id}","changStatus")->name("change_status");
+    });
+
+    Route::controller(JoinOurMissionController::class)->prefix('join/mission')->name('join.mission.')->group(function (){
+        Route::get('/', 'index')->name('index');
+        Route::get("/create","create")->name("create");
+        Route::post("/store","store")->name("store");
+        Route::get('/edit/{id}','edit')->name('edit');
+        Route::post('/update/{id}','update')->name('update');
+        Route::delete('/delete/{id}','destroy')->name('destroy');
+        Route::post("/change_status/{id}","changStatus")->name("change_status");
+
+        Route::post("/content","content")->name("content");
     });
 
 });

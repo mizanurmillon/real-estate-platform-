@@ -14,4 +14,11 @@ enum SectionEnum: string
     case WHY_SELLING= "why_selling";
     case COMMERCIAL_PROPERTIES= "commercial_properties";
     case JOIN_WHY = "join_why";
+
+    case JOIN_MISSION = "join_mission";
+    case JOIN_MISSIONS = "join_missions";
+
+    case UNITED_REAL_STATE_INTRODUCES = "united_real_state_introduces";
+    
+    case UNITED_REAL_STATE_INTRODUCE = "united_real_state_introduce";
 }

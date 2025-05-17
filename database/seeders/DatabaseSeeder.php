@@ -29,5 +29,6 @@ class DatabaseSeeder extends Seeder
         $this->call(PageOverviewSeeder::class);
         $this->call(CommercialAndJoinChooseSeeder::class);
         $this->call(WhyBuyingSeeder::class);
+        $this->call(JoinMissionSeeder::class);
     }
 }
