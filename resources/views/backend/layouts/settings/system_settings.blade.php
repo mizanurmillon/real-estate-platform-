@@ -131,7 +131,7 @@
                             <div class="row">
                                 <div class="col-md-6 mt-4">
                                     <div class="input-style-1">
-                                        <label for="logo">Logo:</label>
+                                        <label for="logo">HeaderLogo:</label>
                                         <input type="file" class="dropify @error('logo') is-invalid @enderror" name="logo"
                                             id="logo"
                                             data-default-file="@isset($setting){{ asset($setting->logo) }}@endisset" />
@@ -159,20 +159,6 @@
                             </div>
 
                             <div class="row">
-                                <div class="col-12 mt-4">
-                                    <div class="input-style-1">
-                                        <label for="description">About System:</label>
-                                        <textarea placeholder="Type here..." id="description" name="description"
-                                            class="form-control @error('description') is-invalid @enderror">
-                                            {{ $setting->description ?? '' }}
-                                        </textarea>
-                                        @error('description')
-                                            <span class="invalid-feedback" role="alert">
-                                                <strong>{{ $message }}</strong>
-                                            </span>
-                                        @enderror
-                                    </div>
-                                </div>
                                 <div class="col-12 mt-4">
                                     <div class="input-style-1">
                                         <label for="address">Address:</label>

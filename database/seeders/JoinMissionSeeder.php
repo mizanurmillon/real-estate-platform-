@@ -17,7 +17,7 @@ class JoinMissionSeeder extends Seeder
             [
                 "page_name"=>"join",
                 "section_name"=>"join_mission",
-                "title"=> "Join MORE Realty Where Your Success Becomes Our Mission",
+                "title"=> "<h4>Join <strong>MORE Realty</strong> Where Your Success Becomes Our Mission</h4>",
                 "description"=>"Unlock your potential with a brokerage that puts agents first. We provide the tools, training, and support you need to elevate your career and income.",
                 "image_url"=>"backend/images/Frame (5).png"
             ],
@@ -42,6 +42,8 @@ class JoinMissionSeeder extends Seeder
                 "description"=>"At MORE Realty, you’re not just another agent you’re family. You’ll join a collaborative team of like-minded professionals, sharing knowledge, referrals, and encouragement every step of the way.",
                 "image_url"=>"backend/images/Frame (8).png"
             ],
+
+            
 
 
             [
