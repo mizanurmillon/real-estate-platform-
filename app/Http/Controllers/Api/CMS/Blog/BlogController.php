@@ -12,15 +12,22 @@ use App\Http\Controllers\Controller;
 class BlogController extends Controller
 {
         use ApiResponse;
-    
-    public function blog_banner(){
-        $data=CMS::where("page_name",PageEnum::BLOG)->where("section_name",SectionEnum::BLOG_BANNER)->first();
-        
-        if(!$data){
-            return $this->error([],"Data Not Found",404);
+
+    public function getBlog(){
+        $BlogBanner=CMS::query()
+                ->select(['id','page_name','section_name','background_image','title','description'])
+                ->where("page_name",PageEnum::BLOG)
+                ->where("section_name",SectionEnum::BANNER)
+                ->first();
+        if(!$BlogBanner){
+            return $this->error([],'Blog Banner Not Found',404);
         }
 
-        return $this->success($data,"Blog Banner",200);
+        $responseData=[
+            "BlogBanner"=>$BlogBanner,
+        ];
+
+        return $this->success($responseData,"Blog Page Data",200);
 
     }
 }

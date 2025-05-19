@@ -48,7 +48,7 @@
                                     <tr>
                                         <th>#</th>
                                         <th>Title</th>
-                                       
+
                                         <th>Description</th>
                                          <th>Image</th>
                                          <th>Status</th>

@@ -7,20 +7,35 @@ use App\Enums\PageEnum;
 use App\Enums\SectionEnum;
 use App\Traits\ApiResponse;
 use Illuminate\Http\Request;
+use App\Models\SystemSetting;
 use App\Http\Controllers\Controller;
 
 class ContactController extends Controller
 {
     use ApiResponse;
-    
-    public function contact_banner(){
-        $data=CMS::where("page_name",PageEnum::CONTACT)->where("section_name",SectionEnum::CONTACT_BANNER)->first();
-        
-        if(!$data){
-            return $this->error([],"Data Not Found",404);
+
+    public function getContact(){
+        $contactBanner=CMS::query()
+                ->select(['id','page_name','section_name','background_image','title','description'])
+                ->where("page_name",PageEnum::CONTACT)
+                ->where("section_name",SectionEnum::BANNER)
+                ->first();
+        if(!$contactBanner){
+            return $this->error([],'Contact Banner Not Found',404);
+        }
+        $contact=SystemSetting::query()
+                ->select(['id','address','email','phone'])
+                ->first();
+        if(!$contact){
+            return $this->error([],'Contact  Not Found',404);
         }
 
-        return $this->success($data,"Buying Banner",200);
+          $responseData=[
+            "contactBanner"=>$contactBanner,
+            'contact' =>$contact,
+        ];
+
+        return $this->success($responseData,"Contact Page Data",200);
 
     }
 }

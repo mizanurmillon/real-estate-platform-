@@ -68,6 +68,35 @@
                                     </div>
                                 </div>
                             </div>
+                            <div class="row">
+                                <div class="col-md-12 mt-4">
+                                    <div class="input-style-1">
+                                        <label for="phone">Phone:</label>
+                                        <input type="text" placeholder="Enter phone" id="phone"
+                                            class="form-control @error('phone') is-invalid @enderror" name="phone"
+                                            value="{{ $setting->phone ?? '' }}" />
+                                        @error('phone')
+                                            <span class="invalid-feedback" role="alert">
+                                                <strong>{{ $message }}</strong>
+                                            </span>
+                                        @enderror
+                                    </div>
+                                </div>
+
+                                <div class="col-md-12 mt-4">
+                                    <div class="input-style-1">
+                                        <label for="footer_logo">Footer Logo:</label>
+                                        <input type="file" class="dropify @error('footer_logo') is-invalid @enderror" name="footer_logo"
+                                            id="footer_logo"
+                                            data-default-file="@isset($setting){{ asset($setting->footer_logo) }}@endisset" />
+                                    </div>
+                                    @error('footer_logo')
+                                        <span class="text-danger" role="alert">
+                                            <strong>{{ $message }}</strong>
+                                        </span>
+                                    @enderror
+                                </div>
+                            </div>
 
                             <div class="row">
                                 <div class="col-md-6 mt-4">
@@ -144,6 +173,20 @@
                                         @enderror
                                     </div>
                                 </div>
+                                <div class="col-12 mt-4">
+                                    <div class="input-style-1">
+                                        <label for="address">Address:</label>
+                                        <textarea placeholder="Type here..." id="address" name="address"
+                                            class="form-control @error('address') is-invalid @enderror">
+                                            {{ $setting->address ?? '' }}
+                                        </textarea>
+                                        @error('address')
+                                            <span class="invalid-feedback" role="alert">
+                                                <strong>{{ $message }}</strong>
+                                            </span>
+                                        @enderror
+                                    </div>
+                                </div>
                             </div>
 
                             <div class="col-12 mt-4">
@@ -162,6 +205,11 @@
     <script>
         ClassicEditor
             .create(document.querySelector('#description'))
+            .catch(error => {
+                console.error(error);
+            });
+        ClassicEditor
+            .create(document.querySelector('#address'))
             .catch(error => {
                 console.error(error);
             });

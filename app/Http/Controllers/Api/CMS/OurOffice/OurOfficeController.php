@@ -12,15 +12,22 @@ use App\Http\Controllers\Controller;
 class OurOfficeController extends Controller
 {
          use ApiResponse;
-    
-    public function our_office_banner(){
-        $data=CMS::where("page_name",PageEnum::OUR_OFFICE)->where("section_name",SectionEnum::OUR_OFFICE_BANNER)->first();
-        
-        if(!$data){
-            return $this->error([],"Data Not Found",404);
+
+    public function getOurOffice(){
+        $ourOfficeBanner=CMS::query()
+                ->select(['id','page_name','section_name','background_image','title','description'])
+                ->where("page_name",PageEnum::OUR_OFFICE)
+                ->where("section_name",SectionEnum::BANNER)
+                ->first();
+        if(!$ourOfficeBanner){
+            return $this->error([],'Our Office Banner Not Found',404);
         }
 
-        return $this->success($data,"Our Office Banner",200);
+        $responseData=[
+            "ourOfficeBanner"=>$ourOfficeBanner,
+        ];
+
+        return $this->success($responseData,"Our Office page Data",200);
 
     }
 }

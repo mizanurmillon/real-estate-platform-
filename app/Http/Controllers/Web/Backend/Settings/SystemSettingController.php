@@ -20,6 +20,7 @@ class SystemSettingController extends Controller {
     public function index() {
 
         $setting = SystemSetting::latest('id')->first();
+        // dd($setting);
         return view('backend.layouts.settings.system_settings', compact('setting'));
     }
 
@@ -38,6 +39,9 @@ class SystemSettingController extends Controller {
             'logo'           => 'nullable|image|mimes:png,jpg,jpeg,svg|max:2048',
             'favicon'        => 'nullable|image|mimes:png,jpg,jpeg,svg|max:2048',
             'description'    => 'nullable|string',
+            'phone'          => 'nullable|string',
+            'address'        => 'nullable|string',
+            'footer_logo'    => 'nullable|image|mimes:png,jpg,jpeg,svg|max:2048',
         ]);
 
         if ($validator->fails()) {
@@ -53,6 +57,9 @@ class SystemSettingController extends Controller {
             $setting->logo           = $request->logo;
             $setting->favicon        = $request->favicon;
             $setting->description    = $request->description;
+            $setting->phone          = $request->phone;
+            $setting->address        = $request->address;
+            $setting->footer_logo    = $request->footer_logo;
 
             if ($request->hasFile('logo')) {
                 $setting->logo = uploadImage($request->file('logo'), 'logos');
@@ -65,6 +72,19 @@ class SystemSettingController extends Controller {
                 }
             }else {
                 $setting->logo = $data->logo;
+            }
+
+            if ($request->hasFile('footer_logo')) {
+                $setting->footer_logo = uploadImage($request->file('footer_logo'), 'logos');
+
+                if ($data->footer_logo) {
+                    $previousImagePath = public_path($data->footer_logo);
+                    if (file_exists($previousImagePath)) {
+                        unlink($previousImagePath);
+                    }
+                }
+            }else {
+                $setting->footer_logo = $data->footer_logo;
             }
 
             if ($request->hasFile('favicon')) {

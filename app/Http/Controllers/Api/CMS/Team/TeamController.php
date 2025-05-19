@@ -12,15 +12,22 @@ use App\Http\Controllers\Controller;
 class TeamController extends Controller
 {
     use ApiResponse;
-    
-    public function team_banner(){
-        $data=CMS::where("page_name",PageEnum::TEAM)->where("section_name",SectionEnum::TEAM_BANNER)->first();
-        
-        if(!$data){
-            return $this->error([],"Data Not Found",404);
+
+    public function getTeam(){
+        $teamBanner=CMS::query()
+                ->select(['id','page_name','section_name','background_image','title','description'])
+                ->where("page_name",PageEnum::TEAM)
+                ->where("section_name",SectionEnum::BANNER)
+                ->first();
+        if(!$teamBanner){
+            return $this->error([],'Team Banner Not Found',404);
         }
 
-        return $this->success($data,"Team Banner",200);
+        $responseData=[
+            "teamBanner"=>$teamBanner,
+        ];
+
+        return $this->success($responseData,"Team Page Data",200);
 
     }
 }

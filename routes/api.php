@@ -17,8 +17,10 @@ use App\Http\Controllers\Api\CMS\MoreGives\MoreGivesController;
 use App\Http\Controllers\Api\CMS\OurOffice\OurOfficeController;
 use App\Http\Controllers\Api\CMS\Team\TeamController;
 use App\Http\Controllers\Api\CMS\UnitedRealState\UnitedRealStateController;
+use App\Http\Controllers\Api\Contact\ContactController as ContactContactController;
 use App\Http\Controllers\Api\DynamicPageController;
 use App\Http\Controllers\Api\FaqController;
+use App\Http\Controllers\Api\Seller\SellerController;
 use App\Http\Controllers\Api\SitesettingController;
 use App\Http\Controllers\Api\SocialLinkController;
 use App\Http\Controllers\Api\UserController;
@@ -92,77 +94,77 @@ Route::controller(FaqController::class)->group(function () {
 //Home Page
 
 Route::controller(HomeController::class)->group(function () {
-    Route::get('/home_banner','home_banner');
-    Route::get("/home_choose","home_choose");
+   Route::get('/get_home','getHome');
 });
 
 //Buying page
 
-Route::controller(BuyingController::class)->group(function () {
-    Route::get('/buying_banner','buying_banner');
+Route::controller( BuyingController::class)->group(function () {
+    Route::get('/get_buying','getBuying');
 });
 
 //Selling page
 
 Route::controller(SellingController::class)->group(function () {
-    Route::get('/selling_banner','selling_banner');
+    Route::get('/get_selling','getSelling');
 });
 
 //Commercial page
 
 Route::controller(CommercialController::class)->group(function () {
-    Route::get('/commercial_banner','commercial_banner');
+    Route::get('/get_commercial','getCommercial');
 });
 
 //Contact page
 
 Route::controller(ContactController::class)->group(function () {
-    Route::get('/contact_banner','contact_banner');
+    Route::get('/get_contact','getContact');
 });
 
 //Join page
 
 Route::controller(JoinController::class)->group(function () {
-    Route::get('/join_banner','join_banner');
+    Route::get('/get_join','getJoin');
 });
 
 //About page
 
 Route::controller(AboutController::class)->group(function () {
-    Route::get('/about_banner','about_banner');
+    Route::get('/get_about','getAbout');
 });
 
 //Team page
 
 Route::controller(TeamController::class)->group(function () {
-    Route::get('/team_banner','team_banner');
+    Route::get('/get_team','getTeam');
 });
 
 //BLog page
 
 Route::controller(BlogController::class)->group(function () {
-    Route::get('/blog_banner','blog_banner');
+    Route::get('/get_blog','getBlog');
 });
 
 //More Gives page
 
 Route::controller(MoreGivesController::class)->group(function () {
-    Route::get('/more_gives_banner','more_gives_banner');
-    Route::get("/more_gives_purpose","more_gives_purpose");
+    Route::get('/get_more_gives','getMoreGives');
 });
 
 
 //More Gives page
 
 Route::controller(UnitedRealStateController::class)->group(function () {
-    Route::get('/united_real_state_banner','united_real_state_banner');
+    Route::get('/get_united_real_state','getUniteRealState');
 });
 
 //Our Office page
 
 Route::controller(OurOfficeController::class)->group(function () {
-    Route::get('/our_office_banner','our_office_banner');
+    Route::get('/get_our_office','getOurOffice');
 });
+Route::post("/contact_store",[ContactContactController::class,'store']);
+Route::post("/seller_store",[SellerController::class,'store']);
 
 Route::group(['middleware' => ['jwt.verify']], function () {
 

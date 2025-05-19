@@ -51,7 +51,7 @@
                                     @enderror
                                 </div>
 
-                                
+
                                 <div class="col-md-12 mt-4">
                                     <div class="input-style-1">
                                         <label for="image_url" class="mb-2">Image:</label>
@@ -67,7 +67,7 @@
                                 </div>
                             </div>
 
-                            
+
                             <div class=" mt-4">
                                     <label for="description" class="form-label mb-2">Description</label>
                                     <textarea name="description" id="description" class="form-control @error('description') is-invalid @enderror"

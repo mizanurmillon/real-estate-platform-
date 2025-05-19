@@ -34,5 +34,9 @@ class DatabaseSeeder extends Seeder
         $this->call(UnitedIntroduceSeeder::class);
         $this->call(UnitedRealStateLeaderSeeder::class);
         $this->call(AboutMoreGivesSeeder::class);
+        $this->call(BuyersSeeder::class);
+        $this->call(ClientSeeder::class);
+        $this->call(SuccessStorySeeder::class);
+        $this->call(TestimonialSeeder::class);
     }
 }
