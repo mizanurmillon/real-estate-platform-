@@ -175,16 +175,7 @@
                 console.error(error);
             });
 
-            ClassicEditor
-            .create(document.querySelector('#sub_description'))
-            .catch(error => {
-                console.error(error);
-            });
-            ClassicEditor
-            .create(document.querySelector('#sub_title'))
-            .catch(error => {
-                console.error(error);
-            });
+
 
 
     </script>
