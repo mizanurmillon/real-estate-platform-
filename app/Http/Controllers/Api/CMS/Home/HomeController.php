@@ -27,7 +27,7 @@ class HomeController extends Controller
             return $this->error([],'Home Banner Not Found',404);
         }
         $homeChoose=CMS::query()
-                ->select(['id','page_name','section_name','title','description','section_image1','section_image2','section_image3','section_image4','button_link','button_text'])
+                ->select(['id','page_name','section_name','title','description','sub_description','section_image1','section_image2','section_image3','section_image4','button_link','button_text'])
                 ->where("page_name",PageEnum::HOME)
                 ->where("section_name",SectionEnum::HOME_CHOOSE)
                 ->first();
@@ -41,7 +41,7 @@ class HomeController extends Controller
         if($homeTestimonial->isEmpty()){
             return $this->error([],'Home Testimonial Not Found',404);
         }
-        
+
         $faqs=Faq::query()
                     ->select(['id','question','answer','status'])
                     ->get();
