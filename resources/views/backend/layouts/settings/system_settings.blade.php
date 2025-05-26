@@ -69,13 +69,26 @@
                                 </div>
                             </div>
                             <div class="row">
-                                <div class="col-md-12 mt-4">
+                                <div class="col-md-6 mt-4">
                                     <div class="input-style-1">
                                         <label for="phone">Phone:</label>
                                         <input type="text" placeholder="Enter phone" id="phone"
                                             class="form-control @error('phone') is-invalid @enderror" name="phone"
                                             value="{{ $setting->phone ?? '' }}" />
                                         @error('phone')
+                                            <span class="invalid-feedback" role="alert">
+                                                <strong>{{ $message }}</strong>
+                                            </span>
+                                        @enderror
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mt-4">
+                                    <div class="input-style-1">
+                                        <label for="opening_hour">Opening Hour:</label>
+                                        <input type="text" placeholder="Enter Opening Hour" id="opening_hour"
+                                            class="form-control @error('opening_hour') is-invalid @enderror" name="opening_hour"
+                                            value="{{ $setting->opening_hour ?? '' }}" />
+                                        @error('opening_hour')
                                             <span class="invalid-feedback" role="alert">
                                                 <strong>{{ $message }}</strong>
                                             </span>
@@ -131,7 +144,7 @@
                             <div class="row">
                                 <div class="col-md-6 mt-4">
                                     <div class="input-style-1">
-                                        <label for="logo">Logo:</label>
+                                        <label for="logo">HeaderLogo:</label>
                                         <input type="file" class="dropify @error('logo') is-invalid @enderror" name="logo"
                                             id="logo"
                                             data-default-file="@isset($setting){{ asset($setting->logo) }}@endisset" />
@@ -159,20 +172,6 @@
                             </div>
 
                             <div class="row">
-                                <div class="col-12 mt-4">
-                                    <div class="input-style-1">
-                                        <label for="description">About System:</label>
-                                        <textarea placeholder="Type here..." id="description" name="description"
-                                            class="form-control @error('description') is-invalid @enderror">
-                                            {{ $setting->description ?? '' }}
-                                        </textarea>
-                                        @error('description')
-                                            <span class="invalid-feedback" role="alert">
-                                                <strong>{{ $message }}</strong>
-                                            </span>
-                                        @enderror
-                                    </div>
-                                </div>
                                 <div class="col-12 mt-4">
                                     <div class="input-style-1">
                                         <label for="address">Address:</label>

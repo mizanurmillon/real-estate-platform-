@@ -16,14 +16,14 @@ class HomeChooseController extends Controller
     public function index(Request $request){
 
             $data=CMS::where("page_name",PageEnum::HOME)->where("section_name",SectionEnum::HOME_CHOOSE)->latest()->first();
-            
+
         // dd($data);
 
         return view("backend.layouts.cms.home.choose.index",compact("data"));
     }
 
 
-   
+
 
     public function update(Request $request){
 
@@ -31,6 +31,7 @@ class HomeChooseController extends Controller
             $validator=Validator::make($request->all(),[
                 'title'             => 'nullable|string',
                 'description'       => 'nullable|string',
+                'sub_description'       => 'nullable|string',
                 'section_image1'    => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:3000',
                 'section_image2'    => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:3000',
                 'section_image3'    => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:3000',
@@ -42,7 +43,7 @@ class HomeChooseController extends Controller
             if ($validator->fails()){
                 if ($validator->fails()) {
                     return redirect()->back()->withErrors($validator)->withInput();
-                }     
+                }
             }
 
 
@@ -56,7 +57,7 @@ class HomeChooseController extends Controller
                     if (file_exists($previousImagePath)) {
                         unlink($previousImagePath);
                     }
-                }            
+                }
             }
 
              $section_image2_name=$data->section_image2?? null;
@@ -68,7 +69,7 @@ class HomeChooseController extends Controller
                     if (file_exists($previousImagePath)) {
                         unlink($previousImagePath);
                     }
-                }            
+                }
             }
 
             $section_image3_name=$data->section_image3?? null;
@@ -80,7 +81,7 @@ class HomeChooseController extends Controller
                     if (file_exists($previousImagePath)) {
                         unlink($previousImagePath);
                     }
-                }            
+                }
             }
 
 
@@ -93,12 +94,13 @@ class HomeChooseController extends Controller
                     if (file_exists($previousImagePath)) {
                         unlink($previousImagePath);
                     }
-                }            
+                }
             }
-            
+
             $data->update([
                 "title"=>$request->title,
                 "description"=>$request->description,
+                "sub_description"=>$request->sub_description,
                 "section_image1"=>$section_image1_name,
                 "section_image2"=>$section_image2_name,
                 "section_image3"=>$section_image3_name,
@@ -111,7 +113,7 @@ class HomeChooseController extends Controller
         }catch(Exception $e){
              return redirect()->back()->with('t-error', $e->getMessage());
         }
-        
+
 
 
     }

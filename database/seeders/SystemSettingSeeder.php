@@ -25,6 +25,7 @@ class SystemSettingSeeder extends Seeder
                 'footer_logo'    =>'backend/images/footer_logo.png',
                 'logo'           => 'backend/images/logo.png',
                 'favicon'        => 'backend/images/logo.png',
+                'opening_hour'   => '9:00 AM - 5:00 PM',
                 'description'    => null,
                 'created_at'     => Carbon::now(),
             ],

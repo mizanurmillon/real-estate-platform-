@@ -135,7 +135,16 @@
                                 </div>
                             </div>
 
-                            
+                             <div class=" mt-4">
+                                    <label for="sub_description" class="form-label">Sub Description</label>
+                                    <textarea name="sub_description" id="sub_description" class="form-control @error('sub_description') is-invalid @enderror"
+                                        placeholder="Enter Sub Description" rows="7">{{ $data->sub_description }}</textarea>
+                                    @error('sub_description')
+                                        <span class="invalid-feedback" role="alert">
+                                            <strong>{{ $message }}</strong>
+                                        </span>
+                                    @enderror
+                            </div>
                             <div class=" mt-4">
                                     <label for="description" class="form-label">description</label>
                                     <textarea name="description" id="description" class="form-control @error('description') is-invalid @enderror"
@@ -166,17 +175,8 @@
                 console.error(error);
             });
 
-            ClassicEditor
-            .create(document.querySelector('#title'))
-            .catch(error => {
-                console.error(error);
-            });
-            ClassicEditor
-            .create(document.querySelector('#sub_title'))
-            .catch(error => {
-                console.error(error);
-            });
 
-         
+
+
     </script>
 @endpush

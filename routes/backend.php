@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Web\Backend\Seller\SellerController;
 use App\Http\Controllers\Web\Backend\CMS\About\AboutMoreGivesController;
 use App\Http\Controllers\Web\Backend\CMS\UnitedRealState\UnitedRealStateLeaderController;
 use App\Http\Controllers\Web\Backend\Contact\ContactController;
@@ -187,4 +188,11 @@ Route::prefix('cms')->name('admin.cms.')->group(function () {
 
 
 });
-// Route::controller(ContactController::class)->
+Route::controller(ContactController::class)->name('admin.contact.')->group(function(){
+    Route::get('/contacts','index')->name('index');
+    Route::delete('/contact/destroy/{id}','destroy')->name('destroy');
+});
+Route::controller(SellerController::class)->name('admin.seller.')->group(function(){
+    Route::get('/sellers','index')->name('index');
+    Route::delete('/seller/destroy/{id}','destroy')->name('destroy');
+});

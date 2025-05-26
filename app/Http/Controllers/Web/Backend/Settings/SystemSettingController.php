@@ -38,8 +38,8 @@ class SystemSettingController extends Controller {
             'copyright_text' => 'nullable|string',
             'logo'           => 'nullable|image|mimes:png,jpg,jpeg,svg|max:2048',
             'favicon'        => 'nullable|image|mimes:png,jpg,jpeg,svg|max:2048',
-            'description'    => 'nullable|string',
             'phone'          => 'nullable|string',
+            'opening_hour'   => 'nullable|string',
             'address'        => 'nullable|string',
             'footer_logo'    => 'nullable|image|mimes:png,jpg,jpeg,svg|max:2048',
         ]);
@@ -56,10 +56,10 @@ class SystemSettingController extends Controller {
             $setting->copyright_text = $request->copyright_text;
             $setting->logo           = $request->logo;
             $setting->favicon        = $request->favicon;
-            $setting->description    = $request->description;
             $setting->phone          = $request->phone;
             $setting->address        = $request->address;
             $setting->footer_logo    = $request->footer_logo;
+            $setting->opening_hour   = $request->opening_hour;
 
             if ($request->hasFile('logo')) {
                 $setting->logo = uploadImage($request->file('logo'), 'logos');
