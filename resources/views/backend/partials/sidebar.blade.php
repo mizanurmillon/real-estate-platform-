@@ -112,7 +112,7 @@
                                 <span class="menu-bullet">
                                     <span class="bullet bullet-dot"></span>
                                 </span>
-                                <span class="menu-title">Country</span>
+                                <span class="menu-title">State</span>
                             </a>
                         </div>
                         <div class="menu-item">
