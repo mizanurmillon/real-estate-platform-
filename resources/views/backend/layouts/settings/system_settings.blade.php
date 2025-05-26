@@ -69,13 +69,26 @@
                                 </div>
                             </div>
                             <div class="row">
-                                <div class="col-md-12 mt-4">
+                                <div class="col-md-6 mt-4">
                                     <div class="input-style-1">
                                         <label for="phone">Phone:</label>
                                         <input type="text" placeholder="Enter phone" id="phone"
                                             class="form-control @error('phone') is-invalid @enderror" name="phone"
                                             value="{{ $setting->phone ?? '' }}" />
                                         @error('phone')
+                                            <span class="invalid-feedback" role="alert">
+                                                <strong>{{ $message }}</strong>
+                                            </span>
+                                        @enderror
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mt-4">
+                                    <div class="input-style-1">
+                                        <label for="opening_hour">Opening Hour:</label>
+                                        <input type="text" placeholder="Enter Opening Hour" id="opening_hour"
+                                            class="form-control @error('opening_hour') is-invalid @enderror" name="opening_hour"
+                                            value="{{ $setting->opening_hour ?? '' }}" />
+                                        @error('opening_hour')
                                             <span class="invalid-feedback" role="alert">
                                                 <strong>{{ $message }}</strong>
                                             </span>
