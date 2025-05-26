@@ -19,12 +19,6 @@ class SocialMediaSeeder extends Seeder {
                 'created_at'     => Carbon::now(),
             ],
             [
-                'id'           => 2,
-                'social_media' => 'twitter',
-                'profile_link' => 'https://x.com/?lang=en',
-                'created_at'     => Carbon::now(),
-            ],
-            [
                 'id'           => 3,
                 'social_media' => 'linkedin',
                 'profile_link' => 'https://bd.linkedin.com/',
