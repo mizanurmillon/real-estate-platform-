@@ -18,25 +18,25 @@ class TestimonialSeeder extends Seeder
                 "name"=>"Sarah",
                 "rating"=>4,
                 "speech"=>"MORE Realty made buying our first home an enjoyable experience. They were patient, knowledgeable, and always available for our questions",
-                "image"=>"backend\images\d2f4e758355c0f1aa01cd8eca28d7a45d9a63a40.png",
+                "image"=>"backend\images\testimonial.png",
             ],
             [
                 "name"=>"Sarah",
                 "rating"=>4,
                 "speech"=>"MORE Realty made buying our first home an enjoyable experience. They were patient, knowledgeable, and always available for our questions",
-                "image"=>"backend\images\d2f4e758355c0f1aa01cd8eca28d7a45d9a63a40.png",
+                "image"=>"backend\images\testimonial.png",
             ]
             ,[
                 "name"=>"Sarah",
                 "rating"=>4,
                 "speech"=>"MORE Realty made buying our first home an enjoyable experience. They were patient, knowledgeable, and always available for our questions",
-                "image"=>"backend\images\d2f4e758355c0f1aa01cd8eca28d7a45d9a63a40.png",
+                "image"=>"backend\images\testimonial.png",
             ],
             [
                 "name"=>"Sarah",
                 "rating"=>4,
                 "speech"=>"MORE Realty made buying our first home an enjoyable experience. They were patient, knowledgeable, and always available for our questions",
-                "image"=>"backend\images\d2f4e758355c0f1aa01cd8eca28d7a45d9a63a40.png",
+                "image"=>"backend\images\testimonial.png",
             ]
         ]);
     }

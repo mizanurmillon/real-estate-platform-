@@ -19,31 +19,39 @@ class JoinMissionSeeder extends Seeder
                 "section_name"=>"join_mission",
                 "title"=> "<h4>Join <strong>MORE Realty</strong> Where Your Success Becomes Our Mission</h4>",
                 "description"=>"Unlock your potential with a brokerage that puts agents first. We provide the tools, training, and support you need to elevate your career and income.",
-                "image_url"=>"backend/images/Frame (5).png"
+                "image_url"=>"backend/images/mission.jpg"
             ],
             [
                 "page_name"=>"join",
                 "section_name"=>"join_missions",
                 "title"=> "Competitive Commissions & Low Fees",
                 "description"=>"We believe you should keep more of what you earn. Our generous commission plans, low fees, and transparent structure help you maximize your income while minimizing costs.",
-                "image_url"=>"backend/images/Frame (6).png"
+                "image_url"=>"backend/images/low-fees.png"
+            ],
+            [
+                "page_name"=>"join",
+                "section_name"=>"join_missions",
+                "title"=> " Cutting-Edge Technology & Tools",
+                "description"=>"Stay ahead of the competition with our suite of modern tools — from CRM and marketing automation to virtual tours and lead-generation platforms. We equip you to work smarter and grow faster.",
+                "image_url"=>"backend/images/tool.png"
             ],
             [
                 "page_name"=>"join",
                 "section_name"=>"join_missions",
                 "title"=> "Expert Coaching & Continuous Learning",
                 "description"=>"Whether you’re a new agent or a top producer, you’ll have access to mentorship, ongoing training, workshops, and masterminds designed to sharpen your skills and expand your business.",
-                "image_url"=>"backend/images/Frame (7).png"
+                "image_url"=>"backend/images/learning.png"
             ],
             [
                 "page_name"=>"join",
                 "section_name"=>"join_missions",
                 "title"=> "Supportive Culture & Community",
                 "description"=>"At MORE Realty, you’re not just another agent you’re family. You’ll join a collaborative team of like-minded professionals, sharing knowledge, referrals, and encouragement every step of the way.",
-                "image_url"=>"backend/images/Frame (8).png"
+                "image_url"=>"backend/images/support.png"
             ],
 
-            
+
+
 
 
             [
@@ -95,43 +103,45 @@ class JoinMissionSeeder extends Seeder
                 "section_name"=>"commercial_properties",
                 "title"=> "Office Spaces",
                 "description"=>"Corporate offices, medical suites, executive buildings",
-                "image_url"=>"backend/images/Frame.png"
+                "image_url"=>"backend/images/office.png"
             ],
             [
                 "page_name"=>"commercial",
                 "section_name"=>"commercial_properties",
                 "title"=> "Retail Properties",
                 "description"=>"Storefronts, shopping centers, high-traffic retail corridors",
-                "image_url"=>"backend/images/Frame (1).png"
+                "image_url"=>"backend/images/retail.png"
             ],
             [
                 "page_name"=>"commercial",
                 "section_name"=>"commercial_properties",
                 "title"=> "Industrial Facilities",
                 "description"=>"Warehouses, flex spaces, and distribution centers",
-                "image_url"=>"backend/images/Frame (2).png"
+                "image_url"=>"backend/images/industry.png"
             ],
             [
                 "page_name"=>"commercial",
                 "section_name"=>"commercial_properties",
                 "title"=> "Multi-Family Units",
                 "description"=>"Duplexes, triplexes, and large apartment complexes",
-                "image_url"=>"backend/images/Frame (3).png"
+                "image_url"=>"backend/images/multi-unit.png"
             ],
             [
                 "page_name"=>"commercial",
                 "section_name"=>"commercial_properties",
                 "title"=> "LAND",
                 "description"=>"Raw, zoned, or development-ready land for commercial use",
-                "image_url"=>"backend/images/Frame(4).png"
+                "image_url"=>"backend/images/land.png"
             ],
             [
                 "page_name"=>"commercial",
                 "section_name"=>"commercial_properties",
                 "title"=> "Special Use Properties",
                 "description"=>"Hospitality, healthcare, and mixed-use buildings",
-                "image_url"=>"backend/images/Frame(5).png"
+                "image_url"=>"backend/images/hospital.png"
             ],
+
+
             [
                 "page_name"=>"commercial",
                 "section_name"=>"commercial_choose",

@@ -28,7 +28,7 @@ class PageOverviewSeeder extends Seeder
                 "title"=>"Buying A Home with MORE Realty",
                 "description"=>"Discover the Smartest Way to Buy a Home with MORE Realty by Your Side
                 At MORE Realty, we understand that buying a home isn’t just a transaction — it’s a life-changing journey. Whether you’re a first-time home buyer or an experienced investor, we’re here to guide you every step of the way, making sure your experience is smooth, informed, and rewarding.",
-                "image_url"=>"backend/images/d9713f4ea5f467a2bf49987970fa1c2f039a86ca.jpg"
+                "image_url"=>"backend/images/selling-overview.jpg"
             ],
 
             [
@@ -36,21 +36,21 @@ class PageOverviewSeeder extends Seeder
                 "section_name"=>"overview",
                 "title"=>"Overview",
                 "description"=>"At MORE Realty, we offer tailored solutions for clients navigating the commercial real estate market. Whether you're looking to buy, sell, lease, or invest, our team of professionals brings deep market insight, strategic guidance, and unmatched service to every transaction.",
-                "image_url"=>"backend/images/d9713f4ea5f467a2bf49987970fa1c2f039a86ca.jpg"
+                "image_url"=>"backend/images/commercial-overview.jpg"
             ],
             [
                 "page_name"=>"join",
                 "section_name"=>"overview",
                 "title"=>"Overview",
                 "description"=>"A Brokerage That Invests in YOU. At MORE Realty, we believe real estate agents deserve more — more support, more opportunities, and more freedom to thrive. Whether you’re a seasoned agent or just starting your career, we provide the tools, technology, training, and culture to help you grow and succeed.",
-                "image_url"=>"backend/images/d9713f4ea5f467a2bf49987970fa1c2f039a86ca.jpg"
+                "image_url"=>"backend/images/join-more-realty-overview.jpg"
             ],
             [
                 "page_name"=>"more_gives",
                 "section_name"=>"overview",
                 "title"=>"Introduction:",
                 "description"=>"At MORE Realty, we don’t just help people find homes — we believe in building hope, community, and connection. Through MORE Gives, our commitment extends far beyond real estate. We’re here to uplift lives, stand by those in need, and invest in the neighborhoods we proudly serve. We know that even the smallest act of kindness can change someone’s world. That’s why giving back isn’t something we do — it’s who we are.",
-                "image_url"=>"backend/images/d9713f4ea5f467a2bf49987970fa1c2f039a86ca.jpg"
+                "image_url"=>"backend/images/more-gives-overview.jpg"
             ],
             [
                 "page_name"=>"united_real_state",
