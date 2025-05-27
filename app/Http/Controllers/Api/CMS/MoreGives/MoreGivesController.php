@@ -44,11 +44,22 @@ class MoreGivesController extends Controller
         }
 
 
+        $moreGivesContact=CMS::query()
+                ->select(['id','page_name','section_name','title','description'])
+                ->where("page_name",PageEnum::MORE_GIVES)
+                ->where("section_name",SectionEnum::MORE_GIVES_CONTACT)
+                ->first();
+        if(!$moreGivesContact){
+            return $this->error([],'More Gives Contact Not Found',404);
+        }
+
+
 
         $responseData=[
             "moreGivesBanner"=>$moreGivesBanner,
             'moreGivesOverview'=>$moreGivesOverview,
             "moreGivesPurpose"=>$moreGivesPurpose,
+            'moreGivesContact'=>$moreGivesContact
         ];
 
         return $this->success($responseData,"More Give Page data",200);

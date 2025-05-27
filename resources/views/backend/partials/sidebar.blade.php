@@ -220,7 +220,7 @@
 
 
                 <div data-kt-menu-trigger="click"
-                    class="menu-item {{ request()->routeIs(['admin.cms.home.choose.index','admin.cms.more_gives.purpose.index','admin.cms.banner.index','admin.cms.overview.index','admin.cms.commercial.choose.index','admin.cms.join.choose.index','admin.cms.buying.why_buying.index','admin.cms.selling.why_selling.index','admin.cms.commercial.properties.index','admin.cms.join.why.index','admin.cms.join.mission.index','admin.cms.united_real_state.introduce.index','admin.cms.united_real_state.leader.index','admin.cms.about.more_gives.index','admin.cms.buying.buyer.index','admin.cms.selling.client.index','admin.cms.commercial.success_story.index','admin.cms.home.testimonial.index']) ? 'active show' : '' }} menu-accordion">
+                    class="menu-item {{ request()->routeIs(['admin.cms.home.choose.index','admin.cms.more_gives.purpose.index','admin.cms.banner.index','admin.cms.overview.index','admin.cms.commercial.choose.index','admin.cms.join.choose.index','admin.cms.buying.why_buying.index','admin.cms.selling.why_selling.index','admin.cms.commercial.properties.index','admin.cms.join.why.index','admin.cms.join.mission.index','admin.cms.united_real_state.introduce.index','admin.cms.united_real_state.leader.index','admin.cms.about.more_gives.index','admin.cms.buying.buyer.index','admin.cms.selling.client.index','admin.cms.commercial.success_story.index','admin.cms.home.testimonial.index','admin.cms.contact_form_content.index','admin.cms.more_gives_contact.index']) ? 'active show' : '' }} menu-accordion">
                     <span class="menu-link">
                         <span class="menu-icon">
                             <i class="fa-solid fa-list-check" style="font-size:20px;"></i>
@@ -432,6 +432,28 @@
                                             <span class="bullet bullet-dot"></span>
                                         </span>
                                         <span class="menu-title">About More Gives</span>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="menu-sub menu-sub-accordion">
+                                <div class="menu-item">
+                                    <a href="{{ route('admin.cms.contact_form_content.index') }}"
+                                        class="menu-link {{ request()->routeIs('admin.cms.contact_form_content.index') ? 'active' : '' }}">
+                                        <span class="menu-bullet">
+                                            <span class="bullet bullet-dot"></span>
+                                        </span>
+                                        <span class="menu-title">Contact Content</span>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="menu-sub menu-sub-accordion">
+                                <div class="menu-item">
+                                    <a href="{{ route('admin.cms.more_gives_contact.index') }}"
+                                        class="menu-link {{ request()->routeIs('admin.cms.more_gives_contact.index') ? 'active' : '' }}">
+                                        <span class="menu-bullet">
+                                            <span class="bullet bullet-dot"></span>
+                                        </span>
+                                        <span class="menu-title">More Gives Contact</span>
                                     </a>
                                 </div>
                             </div>

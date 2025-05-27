@@ -26,6 +26,15 @@ class ContactController extends Controller
         $contact=SystemSetting::query()
                 ->select(['id','address','email','phone'])
                 ->first();
+
+        $contactContent=CMS::query()
+                ->select(['id','page_name','section_name','title','description'])
+                ->where("page_name",PageEnum::CONTACT)
+                ->where("section_name",SectionEnum::CONTACT_CONTENT)
+                ->first();
+        if(!$contactContent){
+            return $this->error([],'Contact Content Not Found',404);
+        }
         if(!$contact){
             return $this->error([],'Contact  Not Found',404);
         }
@@ -33,6 +42,7 @@ class ContactController extends Controller
           $responseData=[
             "contactBanner"=>$contactBanner,
             'contact' =>$contact,
+            'contactContent' => $contactContent
         ];
 
         return $this->success($responseData,"Contact Page Data",200);
