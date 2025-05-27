@@ -18,42 +18,42 @@ class ClientSeeder extends Seeder
             [
                 "name"=>"Sarah",
                 "speech"=>"MORE Realty made buying our first home an enjoyable experience. They were patient, knowledgeable, and always available for our questions",
-                "image"=>"backend\images\testimonial.png",
+                "image"=>"backend/images/testimonial.png",
             ],
             [
                 "name"=>"Sarah",
                 "speech"=>"MORE Realty made buying our first home an enjoyable experience. They were patient, knowledgeable, and always available for our questions",
-                "image"=>"backend\images\testimonial.png",
+                "image"=>"backend/images/testimonial.png",
             ]
             ,[
                 "name"=>"Sarah",
                 "speech"=>"MORE Realty made buying our first home an enjoyable experience. They were patient, knowledgeable, and always available for our questions",
-                "image"=>"backend\images\testimonial.png",
+                "image"=>"backend/images/testimonial.png",
             ],
             [
                 "name"=>"Sarah",
                 "speech"=>"MORE Realty made buying our first home an enjoyable experience. They were patient, knowledgeable, and always available for our questions",
-                "image"=>"backend\images\testimonial.png",
+                "image"=>"backend/images/testimonial.png",
             ],
             [
                 "name"=>"Sarah",
                 "speech"=>"MORE Realty made buying our first home an enjoyable experience. They were patient, knowledgeable, and always available for our questions",
-                "image"=>"backend\images\testimonial.png",
+                "image"=>"backend/images/testimonial.png",
             ],
             [
                 "name"=>"Sarah",
                 "speech"=>"MORE Realty made buying our first home an enjoyable experience. They were patient, knowledgeable, and always available for our questions",
-                "image"=>"backend\images\testimonial.png",
+                "image"=>"backend/images/testimonial.png",
             ]
             ,[
                 "name"=>"Sarah",
                 "speech"=>"MORE Realty made buying our first home an enjoyable experience. They were patient, knowledgeable, and always available for our questions",
-                "image"=>"backend\images\testimonial.png",
+                "image"=>"backend/images/testimonial.png",
             ],
             [
                 "name"=>"Sarah",
                 "speech"=>"MORE Realty made buying our first home an enjoyable experience. They were patient, knowledgeable, and always available for our questions",
-                "image"=>"backend\images\testimonial.png",
+                "image"=>"backend/images/testimonial.png",
             ]
         ]);
     }
