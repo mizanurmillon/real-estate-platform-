@@ -8,7 +8,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
-class SellerNotification extends Notification implements ShouldQueue
+class SellerNotification extends Notification
 {
     use Queueable;
 
