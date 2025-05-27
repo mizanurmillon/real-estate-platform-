@@ -23,4 +23,7 @@ enum SectionEnum: string
     case UNITED_REAL_STATE_INTRODUCE = "united_real_state_introduce";
     case UNITED_REAL_STATE_LEADER = "united_real_state_leader";
     case ABOUT_MORE_GIVES="about_more_gives";
+    case CONTACT_CONTENT = "contact_content";
+
+    case MORE_GIVES_CONTACT = "more_gives_contact";
 }

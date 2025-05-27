@@ -22,6 +22,7 @@ use App\Http\Controllers\Web\Backend\CMS\ContactFormContent\ContactFormContentCo
 use App\Http\Controllers\Web\Backend\CMS\Home\TestimonialController;
 use App\Http\Controllers\Web\Backend\CMS\Join\JoinOurMissionController;
 use App\Http\Controllers\Web\Backend\CMS\Join\WhyJoinController;
+use App\Http\Controllers\Web\Backend\CMS\MoreGives\MoreGivesContactController;
 use App\Http\Controllers\Web\Backend\CMS\Selling\ClientController;
 use App\Http\Controllers\Web\Backend\CMS\UnitedRealState\UnitedRealStateIntroController;
 use App\Models\SuccessStory;
@@ -187,10 +188,12 @@ Route::prefix('cms')->name('admin.cms.')->group(function () {
     });
 
 
-    Route::controller(ContactFormContentController::class)->prefix('contact_form_content')->name('contact_form_content.')->group(function (){
+    Route::controller(ContactFormContentController::class)->prefix('contact_form_content.')->name('contact_form_content.')->group(function (){
         Route::get('/', 'index')->name('index');
-        Route::get('/edit/{id}','edit')->name('edit');
-        Route::post('/update/{id}','update')->name('update');
+        Route::post('/content','content')->name('content');
+    });
+    Route::controller(MoreGivesContactController::class)->prefix('more_gives_contact.')->name('more_gives_contact.')->group(function (){
+        Route::get('/', 'index')->name('index');
         Route::post('/content','content')->name('content');
     });
 });
