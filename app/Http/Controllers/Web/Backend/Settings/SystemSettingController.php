@@ -73,6 +73,7 @@ class SystemSettingController extends Controller {
             }else {
                 $setting->logo = $data->logo;
             }
+            //change
 
             if ($request->hasFile('footer_logo')) {
                 $setting->footer_logo = uploadImage($request->file('footer_logo'), 'logos');
