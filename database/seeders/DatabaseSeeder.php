@@ -38,5 +38,6 @@ class DatabaseSeeder extends Seeder
         $this->call(ClientSeeder::class);
         $this->call(SuccessStorySeeder::class);
         $this->call(TestimonialSeeder::class);
+        $this->call(ContactContentSeeder::class);
     }
 }
