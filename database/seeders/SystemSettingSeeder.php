@@ -30,5 +30,7 @@ class SystemSettingSeeder extends Seeder
                 'created_at'     => Carbon::now(),
             ],
         ]);
+        
+
     }
 }
