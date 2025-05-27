@@ -175,4 +175,5 @@ Route::group(['middleware' => ['jwt.verify']], function () {
         Route::post('/logout', 'logoutUser');
         Route::delete('/delete', 'deleteUser');
     });
+    
 });
