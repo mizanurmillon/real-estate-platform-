@@ -80,11 +80,8 @@
                                         <option class="dropdown-item" value="facebook"
                                             {{ $link->social_media == 'facebook' ? 'selected' : '' }}>Facebook
                                         </option>
-                                        <option class="dropdown-item" value="twitter"
-                                            {{ $link->social_media == 'twitter' ? 'selected' : '' }}>Twitter
-                                        </option>
-                                        <option class="dropdown-item" value="skype"
-                                            {{ $link->social_media == 'skype' ? 'selected' : '' }}>Skype
+                                        <option class="dropdown-item" value="linkedin"
+                                            {{ $link->social_media == 'linkedin' ? 'selected' : '' }}>Linkedin
                                         </option>
                                         <option class="dropdown-item" value="instagram"
                                             {{ $link->social_media == 'instagram' ? 'selected' : '' }}>Instagram
@@ -134,8 +131,7 @@
             <select class="dropdown-toggle drop-custom" name="social_media[]">
                 <option class="dropdown-item">Select Social</option>
                 <option class="dropdown-item" value="facebook">Facebook</option>
-                <option class="dropdown-item" value="twitter">Twitter</option>
-                <option class="dropdown-item" value="skype">skype</option>
+                <option class="dropdown-item" value="linkedin">Linkedin</option>
                 <option class="dropdown-item" value="instagram">Instagram</option>
             </select>
             <input type="url" class="form-control" aria-label="Text input with dropdown button" name="profile_link[]">

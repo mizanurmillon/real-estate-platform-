@@ -16,7 +16,7 @@ class OurOfficesController extends Controller
 
         $item = $request->item ?? 12;
 
-        $query = OurOffice::with('country', 'city')->select('id', 'country_id', 'city_id','name','address', 'phone', 'email')->where('status', 'active')->latest();
+        $query = OurOffice::with('country', 'city')->select('id', 'country_id', 'city_id','name','address', 'phone', 'email', 'description', 'image')->where('status', 'active')->latest();
 
         if($request->country_id) {
             $query->where('country_id', $request->country_id);

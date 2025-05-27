@@ -10,6 +10,8 @@ use App\Http\Controllers\Api\NewsletterController;
 
 Route::controller(CountryAndCityController::class)->group(function () {
     Route::get('/countries', 'getCountry');
+    Route::get('/states', 'getState');
+    Route::get('/cities', 'getCity');
 });
 
 Route::controller(OurServicesController::class)->group(function () {

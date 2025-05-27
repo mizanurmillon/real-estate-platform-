@@ -1,5 +1,5 @@
 @extends('backend.app')
-@section('title', 'Edit Country')
+@section('title', 'Edit State')
 @section('content')
     <!--begin::Toolbar-->
     <div class="toolbar" id="kt_toolbar">
@@ -18,7 +18,7 @@
                         <a href="{{ route('admin.dashboard') }}" class="text-muted text-hover-primary"> Home </a>
                     </li>
 
-                    <li class="breadcrumb-item text-muted"> Edit Country </li>
+                    <li class="breadcrumb-item text-muted"> Edit State </li>
 
                 </ul>
                 <!--end::Breadcrumb-->
@@ -33,11 +33,11 @@
             <div class="row">
                 <div class="col-md-12">
                     <div class="card card-body">
-                        <h1 class="mb-4">Edit Country Name</h1>
+                        <h1 class="mb-4">Edit State Name</h1>
                        <form action="{{ route('admin.countries.update', $country->id) }}" method="POST">
                             @csrf
                             <div class="mt-4">
-                                <label for="country_name" class="form-label">Country Name</label>
+                                <label for="country_name" class="form-label">State Name</label>
                                 <input type="text" name="country_name" id="country_name" class="form-control @error('country_name') is-invalid @enderror" placeholder="Enter Author Name" value="{{ old('country_name') ?? $country->country_name }}">
                                 @error('country_name')
                                     <span class="invalid-feedback" role="alert">
