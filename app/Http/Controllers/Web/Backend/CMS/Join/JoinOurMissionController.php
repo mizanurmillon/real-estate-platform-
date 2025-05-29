@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Validator;
 class JoinOurMissionController extends Controller
 {
     public function index(Request $request){
-        
+
         if($request->ajax()){
             $data=CMS::select(['id','title','description','image_url','status'])->where('section_name',SectionEnum::JOIN_MISSIONS)->where("page_name",PageEnum::JOIN)->get();
             // dd($data);
@@ -52,13 +52,13 @@ class JoinOurMissionController extends Controller
                 })
                 ->rawColumns(['action','title','description','status'])
                 ->make();
-        
+
         }
         $data=CMS::where('section_name',SectionEnum::JOIN_MISSION)->where("page_name",PageEnum::JOIN)->first();
 
         return view('backend.layouts.cms.join.mission.index',compact('data'));
     }
-    
+
     public function create(){
         return view('backend.layouts.cms.join.mission.create');
     }
@@ -76,7 +76,7 @@ class JoinOurMissionController extends Controller
 
         $image_url_name =  null;
             if ($request->hasFile('image_url')) {
-                $image_url_name = uploadImage($request->file('image_url'), 'join/mission');              
+                $image_url_name = uploadImage($request->file('image_url'), 'join/mission');
             }
 
         CMS::create([
@@ -109,7 +109,7 @@ class JoinOurMissionController extends Controller
             if ($validator->fails()){
                 if ($validator->fails()) {
                     return redirect()->back()->withErrors($validator)->withInput();
-                }     
+                }
             }
 
 
@@ -124,9 +124,9 @@ class JoinOurMissionController extends Controller
                     if (file_exists($previousImagePath)) {
                         unlink($previousImagePath);
                     }
-                }            
+                }
             }
-            
+
             $data->update([
                 "page_name"=>PageEnum::JOIN,
                 "section_name"=>SectionEnum::JOIN_MISSIONS,
@@ -144,9 +144,9 @@ class JoinOurMissionController extends Controller
     public function destroy($id){
         $data = CMS::findOrFail($id);
 
-        
+
         $data->delete();
-        
+
         return response()->json([
             't-success' => true,
             'message'   => 'Deleted successfully.',
@@ -189,7 +189,7 @@ class JoinOurMissionController extends Controller
             if ($validator->fails()){
                 if ($validator->fails()) {
                     return redirect()->back()->withErrors($validator)->withInput();
-                }     
+                }
             }
 
             $data=CMS::where("page_name",PageEnum::JOIN)->where("section_name",SectionEnum::JOIN_MISSION)->latest()->first();
@@ -202,13 +202,13 @@ class JoinOurMissionController extends Controller
                     if (file_exists($previousImagePath)) {
                         unlink($previousImagePath);
                     }
-                }            
+                }
             }
 
 
             CMS::updateOrCreate(
                 ['page_name'=> PageEnum::JOIN,'section_name'=>SectionEnum::JOIN_MISSION],
-                [   
+                [
                     'page_name'=>PageEnum::JOIN,
                     'section_name'=>SectionEnum::JOIN_MISSION,
                     'title'=> $request->title,

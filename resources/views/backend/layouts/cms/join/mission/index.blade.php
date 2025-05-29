@@ -39,7 +39,7 @@
             <div class="row">
                 <div class="col-md-5">
                     <div class="card card-body">
-                        <h1 class="mb-4">Edit Home Choose</h1>
+                        <h1 class="mb-4">Join Mission</h1>
                         <form action="{{ route('admin.cms.join.mission.content') }}" method="POST" enctype="multipart/form-data">
                             @csrf
                             <div class="row">
@@ -69,9 +69,9 @@
                                 </div>
                             </div>
 
-                            
 
-                            
+
+
                             <div class=" mt-4">
                                     <label for="description" class="form-label">Description</label>
                                     <textarea name="description" id="description" class="form-control @error('description') is-invalid @enderror"
@@ -84,7 +84,7 @@
                             </div>
                             <div class="mt-4">
                                 <input type="submit" class="btn btn-primary btn-lg" value="Submit">
-                                
+
                             </div>
                         </form>
                     </div>
@@ -188,7 +188,7 @@
                                 orderable: true,
                                 searchable: true
                             },
-                            
+
                             {
                                 data: 'status',
                                 name: 'status',

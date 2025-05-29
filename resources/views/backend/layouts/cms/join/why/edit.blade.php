@@ -50,9 +50,23 @@
                                         </span>
                                     @enderror
                                 </div>
+
+                                <div class="col-md-12 mt-4">
+                                    <div class="input-style-1">
+                                        <label for="image_url" class="mb-2"> Image </label>
+                                        <input type="file" class="dropify @error('image_url') is-invalid @enderror"
+                                            name="image_url" id="image_url"
+                                            data-default-file="@isset($data){{ asset($data->image_url) }}@endisset" />
+                                    </div>
+                                    @error('image_url')
+                                        <span class="text-danger" role="alert">
+                                            <strong>{{ $message }}</strong>
+                                        </span>
+                                    @enderror
+                                </div>
                             </div>
 
-                            
+
                             <div class=" mt-4">
                                     <label for="description" class="form-label mb-2">Description</label>
                                     <textarea name="description" id="description" class="form-control @error('description') is-invalid @enderror"
