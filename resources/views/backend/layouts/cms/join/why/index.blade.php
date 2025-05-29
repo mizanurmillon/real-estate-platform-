@@ -37,7 +37,71 @@
     <section>
         <div class="container-fluid">
             <div class="row">
-                <div class="col-12">
+                <div class="col-md-5">
+                    <div class="card card-body">
+                        <h1 class="mb-4">Join Mission</h1>
+                        <form action="{{ route('admin.cms.join.why.content') }}" method="POST" enctype="multipart/form-data">
+                            @csrf
+                            <div class="row">
+                                <div class="col-md-12 mt-4">
+                                    <label for="title" class="form-label">Title</label>
+
+                                         <input name="title" id="title" class="form-control @error('title') is-invalid @enderror"
+                                        placeholder="Enter Title" value="{{ old('title',$data->title ?? "") }}">
+                                    @error('title')
+                                        <span class="invalid-feedback" role="alert">
+                                            <strong>{{ $message }}</strong>
+                                        </span>
+                                    @enderror
+                                </div>
+                                <div class="col-md-12 mt-4">
+                                    <label for="sub_title" class="form-label">Sub-Title</label>
+
+                                         <input name="sub_title" id="sub_title" class="form-control @error('sub_title') is-invalid @enderror"
+                                        placeholder="Enter Sub-Title" value="{{ old('sub_title',$data->sub_title ?? "") }}">
+                                    @error('sub_title')
+                                        <span class="invalid-feedback" role="alert">
+                                            <strong>{{ $message }}</strong>
+                                        </span>
+                                    @enderror
+                                </div>
+                               <div class="col-md-12 mt-4">
+                                    <div class="input-style-1">
+                                        <label for="image_url" class="mb-2"> Image </label>
+                                        <input type="file" class="dropify @error('image_url') is-invalid @enderror"
+                                            name="image_url" id="image_url"
+                                            data-default-file="@isset($data){{ asset($data->image_url) }}@endisset" />
+                                    </div>
+                                    @error('image_url')
+                                        <span class="text-danger" role="alert">
+                                            <strong>{{ $message }}</strong>
+                                        </span>
+                                    @enderror
+                                </div>
+                            </div>
+
+
+
+
+                            <div class=" mt-4">
+                                    <label for="description" class="form-label">Description</label>
+                                    <textarea name="description" id="description" class="form-control @error('description') is-invalid @enderror"
+                                        placeholder="Enter Description" rows="7">{{ old('description',$data->description ?? "") }}</textarea>
+                                    @error('description')
+                                        <span class="invalid-feedback" role="alert">
+                                            <strong>{{ $message }}</strong>
+                                        </span>
+                                    @enderror
+                            </div>
+                            <div class="mt-4">
+                                <input type="submit" class="btn btn-primary btn-lg" value="Submit">
+
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="col-7">
                     <div class="bg-white p-5">
                         <div class="d-flex justify-content-end mb-5">
                             <a href="{{ route('admin.cms.join.why.create') }}" class="btn btn-primary">Add New join why</a>
@@ -49,7 +113,7 @@
                                         <th>#</th>
                                         <th>Title</th>
                                         <th>Description</th>
-                                         <th>Status</th>
+                                        <th>Status</th>
                                         <th class="text-center">Actions</th>
                                     </tr>
                                 </thead>
@@ -136,7 +200,7 @@
                                 orderable: true,
                                 searchable: true
                             },
-                            
+
                             {
                                 data: 'status',
                                 name: 'status',

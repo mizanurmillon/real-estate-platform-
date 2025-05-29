@@ -147,6 +147,8 @@ Route::prefix('cms')->name('admin.cms.')->group(function () {
         Route::post('/update/{id}','update')->name('update');
         Route::delete('/delete/{id}','destroy')->name('destroy');
         Route::post("/change_status/{id}","changStatus")->name("change_status");
+
+        Route::post("/content","content")->name("content");
     });
 
 

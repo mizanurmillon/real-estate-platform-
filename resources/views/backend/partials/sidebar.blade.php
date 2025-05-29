@@ -183,7 +183,7 @@
                     </a>
                 </div>
                 <div class="menu-item">
-                    <a class="menu-link {{ request()->routeIs('admin.blogs.*') ? 'active' : '' }}"
+                    <a class="menu-link {{ request()->routeIs('admin.contact.*') ? 'active' : '' }}"
                         href="{{ route('admin.contact.index') }}">
                         <span class="menu-icon">
                             <i class="fa-solid fa-address-card" style="font-size: 20px;"></i>
@@ -192,7 +192,7 @@
                     </a>
                 </div>
                 <div class="menu-item">
-                    <a class="menu-link {{ request()->routeIs('admin.blogs.*') ? 'active' : '' }}"
+                    <a class="menu-link {{ request()->routeIs('admin.seller.*') ? 'active' : '' }}"
                         href="{{ route('admin.seller.index') }}">
                         <span class="menu-icon">
                             <i class="fa-solid fa-person-dots-from-line" style="font-size: 20px;"></i>
@@ -220,7 +220,7 @@
 
 
                 <div data-kt-menu-trigger="click"
-                    class="menu-item {{ request()->routeIs(['admin.cms.home.choose.index','admin.cms.more_gives.purpose.index','admin.cms.banner.index','admin.cms.overview.index','admin.cms.commercial.choose.index','admin.cms.join.choose.index','admin.cms.buying.why_buying.index','admin.cms.selling.why_selling.index','admin.cms.commercial.properties.index','admin.cms.join.why.index','admin.cms.join.mission.index','admin.cms.united_real_state.introduce.index','admin.cms.united_real_state.leader.index','admin.cms.about.more_gives.index','admin.cms.buying.buyer.index','admin.cms.selling.client.index','admin.cms.commercial.success_story.index','admin.cms.home.testimonial.index','admin.cms.contact_form_content.index','admin.cms.more_gives_contact.index']) ? 'active show' : '' }} menu-accordion">
+                    class="menu-item {{ request()->routeIs(['admin.cms.home.choose.index','admin.cms.more_gives.purpose.index','admin.cms.banner.*','admin.cms.overview.*','admin.cms.commercial.choose.index','admin.cms.join.choose.index','admin.cms.buying.why_buying.*','admin.cms.selling.why_selling.*','admin.cms.commercial.properties.*','admin.cms.join.why.*','admin.cms.join.mission.*','admin.cms.united_real_state.introduce.*','admin.cms.united_real_state.leader.index','admin.cms.about.more_gives.index','admin.cms.buying.buyer.*','admin.cms.selling.client.*','admin.cms.commercial.success_story.*','admin.cms.home.testimonial.*','admin.cms.contact_form_content.index','admin.cms.more_gives_contact.index']) ? 'active show' : '' }} menu-accordion">
                     <span class="menu-link">
                         <span class="menu-icon">
                             <i class="fa-solid fa-list-check" style="font-size:20px;"></i>
@@ -231,7 +231,7 @@
                     <div class="menu-sub menu-sub-accordion">
                             <div class="menu-item">
                                 <a href="{{ route('admin.cms.banner.index') }}"
-                                    class="menu-link {{ request()->routeIs('admin.cms.banner.index') ? 'active' : '' }}">
+                                    class="menu-link {{ request()->routeIs('admin.cms.banner.*') ? 'active' : '' }}">
                                     <span class="menu-bullet">
                                         <span class="bullet bullet-dot"></span>
                                     </span>
@@ -244,7 +244,7 @@
 
                         <div class="menu-item">
                                 <a href="{{ route('admin.cms.overview.index') }}"
-                                        class="menu-link {{ request()->routeIs('admin.cms.overview.index') ? 'active' : '' }}">
+                                        class="menu-link {{ request()->routeIs('admin.cms.overview.*') ? 'active' : '' }}">
                                     <span class="menu-bullet">
                                         <span class="bullet bullet-dot"></span>
                                     </span>
@@ -266,7 +266,7 @@
                     <div class="menu-sub menu-sub-accordion">
                             <div class="menu-item">
                                 <a href="{{ route('admin.cms.home.testimonial.index') }}"
-                                    class="menu-link {{ request()->routeIs('admin.cms.home.testimonial.index') ? 'active' : '' }}">
+                                    class="menu-link {{ request()->routeIs('admin.cms.home.testimonial.*') ? 'active' : '' }}">
                                     <span class="menu-bullet">
                                          <span class="bullet bullet-dot"></span>
                                     </span>
@@ -289,7 +289,7 @@
                     <div class="menu-sub menu-sub-accordion">
                                 <div class="menu-item">
                                     <a href="{{ route('admin.cms.commercial.choose.index') }}"
-                                        class="menu-link {{ request()->routeIs('admin.cms.commercial.choose.index') ? 'active' : '' }}">
+                                        class="menu-link {{ request()->routeIs('admin.cms.commercial.choose.*') ? 'active' : '' }}">
                                         <span class="menu-bullet">
                                             <span class="bullet bullet-dot"></span>
                                         </span>
@@ -300,7 +300,7 @@
                     <div class="menu-sub menu-sub-accordion">
                                 <div class="menu-item">
                                     <a href="{{ route('admin.cms.commercial.success_story.index') }}"
-                                        class="menu-link {{ request()->routeIs('admin.cms.commercial.success_story.index') ? 'active' : '' }}">
+                                        class="menu-link {{ request()->routeIs('admin.cms.commercial.success_story.*') ? 'active' : '' }}">
                                         <span class="menu-bullet">
                                             <span class="bullet bullet-dot"></span>
                                         </span>
@@ -311,7 +311,7 @@
                             <div class="menu-sub menu-sub-accordion">
                                 <div class="menu-item">
                                     <a href="{{ route('admin.cms.commercial.properties.index') }}"
-                                        class="menu-link {{ request()->routeIs('admin.cms.commercial.properties.index') ? 'active' : '' }}">
+                                        class="menu-link {{ request()->routeIs('admin.cms.commercial.properties.*') ? 'active' : '' }}">
                                         <span class="menu-bullet">
                                             <span class="bullet bullet-dot"></span>
                                         </span>
@@ -334,7 +334,7 @@
                             <div class="menu-sub menu-sub-accordion">
                                 <div class="menu-item">
                                     <a href="{{ route('admin.cms.join.why.index') }}"
-                                        class="menu-link {{ request()->routeIs('admin.cms.join.why.index') ? 'active' : '' }}">
+                                        class="menu-link {{ request()->routeIs('admin.cms.join.why.*') ? 'active' : '' }}">
                                         <span class="menu-bullet">
                                             <span class="bullet bullet-dot"></span>
                                         </span>
@@ -345,7 +345,7 @@
                             <div class="menu-sub menu-sub-accordion">
                                 <div class="menu-item">
                                     <a href="{{ route('admin.cms.join.mission.index') }}"
-                                        class="menu-link {{ request()->routeIs('admin.cms.join.mission.index') ? 'active' : '' }}">
+                                        class="menu-link {{ request()->routeIs('admin.cms.join.mission.*') ? 'active' : '' }}">
                                         <span class="menu-bullet">
                                             <span class="bullet bullet-dot"></span>
                                         </span>
@@ -357,7 +357,7 @@
                     <div class="menu-sub menu-sub-accordion">
                                 <div class="menu-item">
                                     <a href="{{ route('admin.cms.buying.why_buying.index') }}"
-                                        class="menu-link {{ request()->routeIs('admin.cms.buying.why_buying.index') ? 'active' : '' }}">
+                                        class="menu-link {{ request()->routeIs('admin.cms.buying.why_buying.*') ? 'active' : '' }}">
                                         <span class="menu-bullet">
                                             <span class="bullet bullet-dot"></span>
                                         </span>
@@ -369,7 +369,7 @@
                             <div class="menu-sub menu-sub-accordion">
                                 <div class="menu-item">
                                     <a href="{{ route('admin.cms.buying.buyer.index') }}"
-                                        class="menu-link {{ request()->routeIs('admin.cms.buying.buyer.index') ? 'active' : '' }}">
+                                        class="menu-link {{ request()->routeIs('admin.cms.buying.buyer.*') ? 'active' : '' }}">
                                         <span class="menu-bullet">
                                             <span class="bullet bullet-dot"></span>
                                         </span>
@@ -381,7 +381,7 @@
                             <div class="menu-sub menu-sub-accordion">
                                 <div class="menu-item">
                                     <a href="{{ route('admin.cms.selling.why_selling.index') }}"
-                                        class="menu-link {{ request()->routeIs('admin.cms.selling.why_selling.index') ? 'active' : '' }}">
+                                        class="menu-link {{ request()->routeIs('admin.cms.selling.why_selling.*') ? 'active' : '' }}">
                                         <span class="menu-bullet">
                                             <span class="bullet bullet-dot"></span>
                                         </span>
@@ -392,7 +392,7 @@
                             <div class="menu-sub menu-sub-accordion">
                                 <div class="menu-item">
                                     <a href="{{ route('admin.cms.selling.client.index') }}"
-                                        class="menu-link {{ request()->routeIs('admin.cms.selling.client.index') ? 'active' : '' }}">
+                                        class="menu-link {{ request()->routeIs('admin.cms.selling.client.*') ? 'active' : '' }}">
                                         <span class="menu-bullet">
                                             <span class="bullet bullet-dot"></span>
                                         </span>
@@ -404,7 +404,7 @@
                             <div class="menu-sub menu-sub-accordion">
                                 <div class="menu-item">
                                     <a href="{{ route('admin.cms.united_real_state.introduce.index') }}"
-                                        class="menu-link {{ request()->routeIs('admin.cms.united_real_state.introduce.index') ? 'active' : '' }}">
+                                        class="menu-link {{ request()->routeIs('admin.cms.united_real_state.introduce.*') ? 'active' : '' }}">
                                         <span class="menu-bullet">
                                             <span class="bullet bullet-dot"></span>
                                         </span>

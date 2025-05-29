@@ -33,14 +33,25 @@ class JoinController extends Controller
             return $this->error([],'Join Overview Not Found',404);
         }
 
-        $whyJoins=CMS::query()
-                ->select(['id','page_name','section_name','title','description'])
+        $whyJoin=CMS::query()
+                ->select(['id','page_name','section_name','title','description','sub_title','image_url'])
                 ->where("page_name",PageEnum::JOIN)
                 ->where("section_name",SectionEnum::JOIN_WHY)
-                ->get();
-        if($whyJoins->isEmpty()){
+                ->first();
+        if(!$whyJoin){
             return $this->error([],'Why Join Not Found',404);
         }
+
+        $whyJoinItems=CMS::query()
+                ->select(['id','page_name','section_name','title','description','image_url'])
+                ->where("page_name",PageEnum::JOIN)
+                ->where("section_name",SectionEnum::JOINS_WHY)
+                ->get();
+        if($whyJoinItems->isEmpty()){
+            return $this->error([],'Why Join items Not Found',404);
+        }
+
+
 
         $joinWhyChoose=CMS::query()
                 ->select(['id','page_name','section_name','title','description','image_url','button_link','button_text'])
@@ -82,7 +93,10 @@ class JoinController extends Controller
         $responseData=[
             "joinBanner"=>$joinBanner,
             "joinOverview"=>$joinOverview,
-            'whyJoins'=>$whyJoins,
+            'why_Joins'=>[
+                'whyJoin'=>$whyJoin,
+                'whyJoinItems'=>$whyJoinItems,
+            ],
             'joinWhyChoose'=>$joinWhyChoose,
             'join_missions'=>[
                 'joinMission'=>$joinMission,

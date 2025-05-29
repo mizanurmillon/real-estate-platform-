@@ -26,4 +26,5 @@ enum SectionEnum: string
     case CONTACT_CONTENT = "contact_content";
 
     case MORE_GIVES_CONTACT = "more_gives_contact";
+    case JOINS_WHY = "joins_why";
 }
