@@ -133,3 +133,5 @@ function generateUniqueSKU($table, $column, $length = 10)
 
     return $randomString;
 }
+
+
